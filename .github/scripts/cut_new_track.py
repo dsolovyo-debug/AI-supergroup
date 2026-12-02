@@ -142,59 +142,146 @@ def call_openrouter_free(prompt: str, system: str, model: str, api_key: str) -> 
     return ""
 
 
+STORY_SEEDS = {
+    "iron_marrow": [
+        "driving past the house you grew up in and seeing strangers on the porch",
+        "working the graveyard shift at a dying mill while trying to outrun old habits",
+        "two old friends who stopped talking after a dumb argument years ago",
+        "winter rolling into a quiet coastal town after everyone leaves",
+        "leaving a voicemail for someone you know will never call back",
+        "sitting in a parked truck in the rain before walking through the front door",
+    ],
+    "clockwork_asylum": [
+        "stuck in dead-stop highway traffic while a billboard tells you to relax",
+        "an insomniac pacing the kitchen at 4 AM arguing with his own reflection",
+        "a small-town con man selling miracle cures to a room full of skeptics",
+        "watching a fancy dinner party fall apart over one honest sentence",
+    ],
+    "zion_static": [
+        "neighbors sharing hot food and laughter on the porch after a storm cuts the power",
+        "working hard all week for thin wages and finding real peace on Friday night",
+        "teaching a young kid how to stand tall without carrying bitterness",
+        "walking home at dusk after a long rain, thankful to still be breathing",
+    ],
+}
+
+BANNED_CLICHES = (
+    "neon, static, cathode, shadows, chains, kingdom, copper wire, marrow, "
+    "echoes, embers, ashes, abyss, void, phantom, concrete jungle, broken glass, "
+    "digital, machine, monolith, cathedral, altar, venom"
+)
+
+
 def write_song_session(band: dict[str, Any], catalog: dict[str, Any], producer_note: str) -> dict[str, Any]:
     api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     prev_titles = [t.get("title", "") for t in catalog.get("tracks", []) if t.get("bandId") == band["id"]][:8]
     bpm = random.randint(*band["bpm_range"])
     key = random.choice(band["keys"])
+    story_seed = random.choice(STORY_SEEDS.get(band["short_id"], STORY_SEEDS["iron_marrow"]))
 
     if api_key:
         roster_desc = "\n".join(f"- {m['slot']}: {m['archetype']} ({m['flaw']})" for m in band["members"])
-        system = (
-            f"You are the studio tape recorder for the volatile band '{band['name']}' ({band['genre']}).\n"
-            f"Members:\n{roster_desc}\n"
-            "Write a completely original, gritty song concept that sounds totally different from their previous tracks. "
-            "Return ONLY valid JSON with keys: "
-            '{"title":"UPPERCASE SONG TITLE","bpm":92,"key":"Drop D Minor",'
-            '"styleTags":"comma-separated music production & vocal tags for ACE-Step",'
-            '"lyrics":"Full song lyrics with Suno/Udio-style bracketed structure & cue tags: [Intro - instrumental cue], [Verse 1 - vocal style cue], [Chorus - stacked harmonies], [Instrumental Break - solo cue], [Verse 2], [Chorus], [Outro] (14-20 lines total)",'
-            '"banter":[{"who":"Member Name","text":"1-2 punchy in-character sentences arguing/creating this track"}]}'
-        )
-        user_msg = (
-            f"Cut a brand-new track at ~{bpm} BPM in {key}. "
-            f"Avoid repeating previous titles: {prev_titles or 'None yet'}. "
-            f"Producer Dmitry note: {producer_note or 'Surprise me with something completely fresh and bold.'}"
-        )
-        raw = call_openrouter_free(user_msg, system, FREE_MODELS["vocals"], api_key)
-        match = re.search(r"\{[\s\S]*\}", raw)
-        if match:
-            try:
-                parsed = json.loads(match.group(0))
-                if parsed.get("title") and parsed.get("lyrics"):
-                    parsed.setdefault("bpm", bpm)
-                    parsed.setdefault("key", key)
-                    parsed["styleTags"] = f"{band['style_tags_base']}, {parsed.get('styleTags', '')}".strip(", ")
-                    parsed.setdefault("banter", [])
-                    return parsed
-            except Exception as exc:
-                print(f"[SongSession] JSON parse fallback: {exc}", file=sys.stderr)
 
-    # Zero-key fallback songwriting generator
+        # PASS 1: Grounded Human Story Draft (Anti-Cliché, Singable Meter)
+        draft_system = (
+            f"You are an acclaimed human songwriter writing for the band '{band['name']}' ({band['genre']}).\n"
+            f"Members:\n{roster_desc}\n"
+            "SONGWRITING RULES (STRICT):\n"
+            "1. Tell a REAL, specific, emotionally honest human story with everyday concrete details (a cold cup of coffee, a screen door slamming, a missed call, salt on boots, rain on the windshield).\n"
+            f"2. NEVER use generic AI buzzwords or goth/sci-fi clichés. STRICTLY BANNED WORDS: {BANNED_CLICHES}.\n"
+            "3. SINGABLE FLOW & METER: Keep every lyric line short and natural to sing (6 to 9 syllables per line). Use natural conversational phrasing and subtle slant rhymes—NEVER forced or cheesy nursery-rhyme couplets.\n"
+            "4. Give the Chorus a simple, memorable, emotionally true 2-to-4 line hook that sticks in your head.\n"
+            "Return ONLY valid JSON with keys: "
+            '{"title":"SHORT NATURAL SONG TITLE","bpm":92,"key":"Drop D Minor",'
+            '"styleTags":"comma-separated music production & vocal delivery tags for ACE-Step",'
+            '"lyrics":"Full lyrics using [Intro], [Verse 1], [Chorus], [Verse 2], [Chorus], [Bridge], [Outro] (14-20 short singable lines)",'
+            '"banter":[{"who":"Member Name","text":"1-2 punchy in-character sentences about the song meaning and groove"}]}'
+        )
+        draft_user = (
+            f"Story theme to write about: {story_seed}.\n"
+            f"Target ~{bpm} BPM in {key}. Avoid repeating previous titles: {prev_titles or 'None yet'}.\n"
+            f"Producer Dmitry note: {producer_note or 'Make the lyrics genuinely meaningful, human, and natural to sing—no buzzword soup.'}"
+        )
+        raw_draft = call_openrouter_free(draft_user, draft_system, FREE_MODELS["vocals"], api_key)
+
+        # PASS 2: Lyric-Doctor Rewrite (Cuts clichés, tightens rhythm & flow)
+        if raw_draft:
+            polish_system = (
+                "You are a ruthless veteran rock/reggae lyric editor and record producer. "
+                "Your job is to take a draft song JSON and make the lyrics sound like a REAL classic human-written song—never AI-generated.\n"
+                "Checklist:\n"
+                f"- Cut ANY banned buzzwords ({BANNED_CLICHES}) or abstract nonsense.\n"
+                "- Shorten any mouthful line over 10 syllables so a singer can breathe and phrase it naturally on beat.\n"
+                "- Make sure Verse 1 sets a concrete scene, the Chorus delivers an honest emotional punch, and Verse 2 advances the story instead of repeating Verse 1.\n"
+                "- Preserve the exact JSON structure and return ONLY valid JSON."
+            )
+            polish_user = f"Polish and tighten these lyrics so they have real flow and meaning:\n{raw_draft}"
+            raw_final = call_openrouter_free(polish_user, polish_system, FREE_MODELS["guitar"], api_key) or raw_draft
+            match = re.search(r"\{[\s\S]*\}", raw_final) or re.search(r"\{[\s\S]*\}", raw_draft)
+            if match:
+                try:
+                    parsed = json.loads(match.group(0))
+                    if parsed.get("title") and parsed.get("lyrics"):
+                        parsed.setdefault("bpm", bpm)
+                        parsed.setdefault("key", key)
+                        parsed["styleTags"] = f"{band['style_tags_base']}, {parsed.get('styleTags', '')}".strip(", ")
+                        parsed.setdefault("banter", [])
+                        print(f"[SongSession] Two-pass lyrics completed for '{parsed['title']}'", flush=True)
+                        return parsed
+                except Exception as exc:
+                    print(f"[SongSession] JSON parse fallback: {exc}", file=sys.stderr)
+
+    # Grounded human-story fallback (zero buzzwords) if OpenRouter is unavailable
     is_reggae = band["short_id"] == "zion_static"
-    title = random.choice(
-        ["ZION THUNDER", "KINGSTON ECHO", "REBEL RIDDIM", "MIDNIGHT DUB"]
-        if is_reggae
-        else ["COPPER STATIC", "HOLLOW ENGINE", "IRON PHANTOM", "SHATTERED CROWN"]
-    )
-    lyrics = (
-        "[Verse 1]\nWarm rain falling on the zinc-roof yard\nHeavy sub-bass rolling through the midnight air\n"
-        "[Chorus]\nStand firm in the one-drop thunder\nLet the dub echo carry truth across the water\n"
-        "[Bridge]\nDrop out the drums, let the spring reverb breathe"
-        if is_reggae
-        else "[Verse 1]\nCopper taste on a broken wire, four ghosts shouting in the dark\nHeavy footsteps in the stairwell, striking matches for a spark\n"
-        "[Chorus]\nGrind the iron down to bone, turn the cathode till it bleeds\nNo polite machine can hold this thunder when the amps break free\n"
-        "[Bridge]\nDrop the tuning past the mud, let the crooked bassline bite"
-    )
+    if is_reggae:
+        title = "FRIDAY PORCH LIGHT"
+        lyrics = (
+            "[Intro - warm one-drop rimshot and clean offbeat guitar]\n\n"
+            "[Verse 1 - warm soulful roots vocal]\n"
+            "Five long days under a heavy sun\n"
+            "Counting every dollar till the week is done\n"
+            "Screen door swings and the kettle starts to sing\n"
+            "Funny how a quiet night fixes everything\n\n"
+            "[Chorus - soulful roots harmonies]\n"
+            "Leave the worries by the front gate\n"
+            "We are still standing, never too late\n"
+            "Pass the plate around the porch light\n"
+            "Everything is gonna be alright\n\n"
+            "[Verse 2]\n"
+            "Old man laughing at the radio news\n"
+            "Kids barefoot dancing out of their shoes\n"
+            "Rain rolls off the roof into the yard\n"
+            "Good hearts stay soft even when times get hard\n\n"
+            "[Chorus]\n"
+            "Leave the worries by the front gate\n"
+            "We are still standing, never too late\n\n"
+            "[Outro - fading dub bass and spring reverb]"
+        )
+    else:
+        title = "EMPTY DRIVEWAY"
+        lyrics = (
+            "[Intro - heavy drop D riff and slow cavernous drums]\n\n"
+            "[Verse 1 - gritty brooding male vocal]\n"
+            "I drove past our old street at two AM\n"
+            "Someone painted the front porch blue again\n"
+            "Your rusted Ford is gone from the gravel drive\n"
+            "Funny how a house forgets who lived inside\n\n"
+            "[Chorus - soaring dark minor harmonies]\n"
+            "I still keep your number in my phone\n"
+            "Just in case I ever make it home\n"
+            "All the words we never meant to say\n"
+            "Still follow me down every highway\n\n"
+            "[Instrumental Break - gritty bass groove and weeping guitar solo]\n\n"
+            "[Verse 2]\n"
+            "Coffee gone cold on the dashboard tray\n"
+            "Radio playing songs from yesterday\n"
+            "I swore I was done looking in the glass\n"
+            "Hard to outrun the things that never pass\n\n"
+            "[Chorus]\n"
+            "I still keep your number in my phone\n"
+            "Just in case I ever make it home\n\n"
+            "[Outro - fading feedback and low snare roll]"
+        )
     return {
         "title": title,
         "bpm": bpm,
@@ -202,8 +289,8 @@ def write_song_session(band: dict[str, Any], catalog: dict[str, Any], producer_n
         "styleTags": f"{band['style_tags_base']}, {bpm} bpm, {key}",
         "lyrics": lyrics,
         "banter": [
-            {"who": band["members"][3]["archetype"], "text": f"Count it in at {bpm} BPM — this one is called {title}."},
-            {"who": band["members"][0]["archetype"], "text": "Dim the lights in the vocal booth. Rolling tape in one take."},
+            {"who": band["members"][0]["archetype"], "text": f"No fake poetry on '{title}'—just a real story everybody's lived through."},
+            {"who": band["members"][3]["archetype"], "text": f"Keep the pocket wide at {bpm} BPM so every word actually lands."},
         ],
     }
 
