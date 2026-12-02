@@ -225,16 +225,37 @@ def extract_audio_path(result: Any) -> str | None:
 def render_audio_via_acestep(style_tags: str, lyrics: str, duration_sec: int = 45) -> pathlib.Path | None:
     """Render real-vocal studio audio for $0 via Hugging Face ZeroGPU ACE-Step Spaces."""
     hf_token = os.environ.get("HF_TOKEN", "").strip() or None
-    spaces_to_try = ["ACE-Step/Ace-Step-v1.5", "ACE-Step/ACE-Step"]
 
-    for space_id in spaces_to_try:
-        print(f"[ACE-Step] Connecting to free HF Space: {space_id} ...")
+    # Primary verified ZeroGPU Space: victor/ace-step-jam (/generate, 8-step turbo)
+    try:
+        print("[ACE-Step] Connecting to primary free HF ZeroGPU Space: victor/ace-step-jam ...", flush=True)
+        client = Client("victor/ace-step-jam", token=hf_token, httpx_kwargs={"timeout": 300})
+        print("[ACE-Step] Calling victor/ace-step-jam /generate ...", flush=True)
+        result = client.predict(
+            prompt=style_tags,
+            lyrics=lyrics,
+            audio_duration=float(duration_sec),
+            infer_step=8,
+            guidance_scale=7.0,
+            seed=-1,
+            lora_name_or_path="",
+            lora_weight=0.8,
+            api_name="/generate",
+        )
+        audio_file = extract_audio_path(result)
+        if audio_file:
+            print(f"[ACE-Step] Rendered audio successfully via victor/ace-step-jam: {audio_file}", flush=True)
+            return pathlib.Path(audio_file)
+    except Exception as exc:
+        print(f"[ACE-Step] victor/ace-step-jam failed: {exc}", file=sys.stderr, flush=True)
+
+    # Secondary fallback Spaces
+    for space_id in ("ACE-Step/Ace-Step-v1.5", "ACE-Step/ACE-Step"):
+        print(f"[ACE-Step] Connecting to fallback HF Space: {space_id} ...", flush=True)
         try:
             client = Client(space_id, token=hf_token, httpx_kwargs={"timeout": 300})
             api_info = client.view_api(return_format="dict")
             named = api_info.get("named_endpoints", {})
-
-            # Pick the text-to-music generation endpoint (explicitly skip repaint/edit/extend/retake)
             bad_words = ("repaint", "edit", "extend", "retake", "cover", "lora", "sample")
             candidates = []
             for ep_name, ep_spec in named.items():
@@ -242,20 +263,11 @@ def render_audio_via_acestep(style_tags: str, lyrics: str, duration_sec: int = 4
                 if any(b in ep_low for b in bad_words):
                     continue
                 params = [p.get("parameter_name", "").lower() for p in ep_spec.get("parameters", [])]
-                has_lyric = any("lyric" in p for p in params)
-                has_prompt = any(k in p for p in params for k in ("prompt", "caption", "tag"))
-                if has_lyric and has_prompt:
-                    score = 0
-                    if "text2music" in ep_low or "generate" in ep_low or ep_low == "/__call__":
-                        score += 10
-                    if any("text2music" in str(r).lower() for r in ep_spec.get("returns", [])):
-                        score += 5
+                if any("lyric" in x for x in params) and any(k in x for x in params for k in ("prompt", "caption", "tag")):
+                    score = 10 if ("text2music" in ep_low or "generate" in ep_low or ep_low == "/__call__") else 0
                     candidates.append((score, ep_name, ep_spec))
-
             if not candidates:
-                print(f"[ACE-Step] No text-to-music endpoint found on {space_id}. Available: {list(named.keys())}", flush=True)
                 continue
-
             candidates.sort(key=lambda x: x[0], reverse=True)
             _, ep_name, ep_spec = candidates[0]
             kwargs: dict[str, Any] = {}
@@ -268,17 +280,16 @@ def render_audio_via_acestep(style_tags: str, lyrics: str, duration_sec: int = 4
                     kwargs[pname] = style_tags
                 elif "duration" in low:
                     kwargs[pname] = float(duration_sec)
-                elif p.get("parameter_has_default"):
-                    kwargs[pname] = p.get("parameter_default")
-
+                elif "lora" in low and "name" in low:
+                    kwargs[pname] = "none"
             print(f"[ACE-Step] Calling {space_id} {ep_name} ...", flush=True)
             result = client.predict(api_name=ep_name, **kwargs)
             audio_file = extract_audio_path(result)
             if audio_file:
-                print(f"[ACE-Step] Rendered audio successfully: {audio_file}")
+                print(f"[ACE-Step] Rendered audio successfully via {space_id}: {audio_file}", flush=True)
                 return pathlib.Path(audio_file)
         except Exception as exc:
-            print(f"[ACE-Step] {space_id} failed: {exc}", file=sys.stderr)
+            print(f"[ACE-Step] {space_id} failed: {exc}", file=sys.stderr, flush=True)
 
     return None
 
