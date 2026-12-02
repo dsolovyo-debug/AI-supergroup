@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Pure-GitHub Google Drive -> Repo sync script for AI-supergroup.
 Authenticates read-only using GDRIVE_SERVICE_ACCOUNT_JSON (Google Cloud Service Account).
+
+Syncs BOTH:
+1. Newest YYYY-MM-DD_ai_supergroup_studio_vX.html (or index.html) -> index.html
+2. Newest YYYY-MM-DD_github_cut_new_track.py (or cut_new_track.py) -> .github/scripts/cut_new_track.py
 """
 from __future__ import annotations
 
@@ -14,28 +18,22 @@ from google.oauth2 import service_account
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseDownload
 
-CONFIG = {
-  "mode": "newest_file",
-  "folder_id": "1qrM9i9TFcCPfDTI4Ed4ktY7fE_NvYpbQ",
-  "pattern": "^(\\d{4}-\\d{2}-\\d{2}_ai_supergroup_studio_v[\\d.]+\\.html|index\\.html)$",
-  "dest_path": "index.html"
-}
+FOLDER_ID = "1qrM9i9TFcCPfDTI4Ed4ktY7fE_NvYpbQ"
 
-
-def _version_key(f):
-    """Highest version in the file name wins; Drive modifiedTime only breaks ties (Claude 2026-11-30).
-    'Newest modified' alone let an older copy win whenever it was touched in Drive."""
-    m = re.search(r"[_-]v(\d+(?:\.\d+)*)", f["name"])
-    ver = tuple(int(x) for x in m.group(1).split(".")) if m else ()
-    return (ver, f["modifiedTime"])
-
-
-def _inside(root, target):
-    """Refuse a Drive file name that would write outside its destination folder."""
-    t = target.resolve()
-    if t != root and root not in t.parents:
-        raise RuntimeError(f"Unsafe destination path: {target}")
-    return t
+TARGETS = [
+    {
+        "label": "Studio Frontend HTML",
+        "pattern": r"^(?:\d{4}-\d{2}-\d{2}_ai_supergroup_studio_v([\d.]+)\.html|index\.html)$",
+        "dest_path": "index.html",
+        "required": True,
+    },
+    {
+        "label": "Autonomous Track Cutter Script",
+        "pattern": r"^(?:\d{4}-\d{2}-\d{2}_github_cut_new_track(?:_v([\d.]+))?\.py|cut_new_track\.py)$",
+        "dest_path": ".github/scripts/cut_new_track.py",
+        "required": False,
+    },
+]
 
 
 def get_drive_service():
@@ -67,6 +65,19 @@ def list_folder_files(service, folder_id: str) -> list[dict]:
     return items
 
 
+def version_sort_key(file_obj: dict, match: re.Match) -> tuple:
+    ver_str = match.group(1) if match.lastindex else None
+    ver_tuple = tuple(int(x) for x in ver_str.split(".") if x.isdigit()) if ver_str else (0,)
+    return (ver_tuple, file_obj.get("modifiedTime", ""))
+
+
+def safe_dest(repo_root: pathlib.Path, rel_path: str) -> pathlib.Path:
+    target = (repo_root / rel_path).resolve()
+    if repo_root not in target.parents and target != repo_root:
+        raise ValueError(f"Unsafe destination path outside repo: {rel_path}")
+    return target
+
+
 def download_file(service, file_id: str, dest: pathlib.Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     req = service.files().get_media(fileId=file_id)
@@ -81,29 +92,31 @@ def download_file(service, file_id: str, dest: pathlib.Path) -> None:
 def main() -> int:
     repo_root = pathlib.Path(".").resolve()
     service = get_drive_service()
+    all_files = [
+        f for f in list_folder_files(service, FOLDER_ID)
+        if not f.get("mimeType", "").startswith("application/vnd.google-apps.")
+    ]
 
-    if CONFIG["mode"] == "folder_map":
-        for m in CONFIG["mappings"]:
-            files = list_folder_files(service, m["folder_id"])
-            dest_dir = repo_root / m["dest_dir"]
-            for f in files:
-                if f["mimeType"].startswith("application/vnd.google-apps."):
-                    continue
-                target = _inside(repo_root, dest_dir / f["name"])
-                print(f"Syncing {f['name']} -> {target}")
-                download_file(service, f["id"], target)
-    elif CONFIG["mode"] == "newest_file":
-        pat = re.compile(CONFIG["pattern"], re.IGNORECASE)
-        files = [
-            f for f in list_folder_files(service, CONFIG["folder_id"])
-            if pat.match(f["name"]) and not f["mimeType"].startswith("application/vnd.google-apps.")
-        ]
-        if not files:
-            raise RuntimeError("No matching source file found in Drive folder.")
-        newest = max(files, key=_version_key)
-        target = repo_root / CONFIG["dest_path"]
-        print(f"Syncing newest {newest['name']} -> {target}")
-        download_file(service, newest["id"], target)
+    for spec in TARGETS:
+        pat = re.compile(spec["pattern"], re.IGNORECASE)
+        matched = []
+        for f in all_files:
+            m = pat.match(f.get("name", ""))
+            if m:
+                matched.append((version_sort_key(f, m), f))
+
+        if not matched:
+            if spec["required"]:
+                raise RuntimeError(f"No matching Drive file found for {spec['label']}.")
+            print(f"[Sync] Skipping optional {spec['label']} (none found in Drive).")
+            continue
+
+        matched.sort(key=lambda pair: pair[0], reverse=True)
+        newest = matched[0][1]
+        dest = safe_dest(repo_root, spec["dest_path"])
+        print(f"[Sync] {spec['label']}: {newest['name']} -> {spec['dest_path']}", flush=True)
+        download_file(service, newest["id"], dest)
+
     return 0
 
 
