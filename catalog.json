@@ -1,6 +1,33 @@
 {
-  "updatedAt": "2026-12-02T20:02:25.709846+00:00",
+  "updatedAt": "2026-12-02T20:36:10.745756+00:00",
   "tracks": [
+    {
+      "id": "trk_20261202_2036_107",
+      "bandId": "band_clockwork_asylum",
+      "bandName": "CLOCKWORK ASYLUM",
+      "genre": "Avant-Garde Funk-Metal & Experimental Rock",
+      "title": "EMPTY DRIVEWAY",
+      "bpm": 113,
+      "key": "F# Industrial",
+      "styleTags": "experimental funk metal, avant-garde hard rock, theatrical manic male rock vocals shifting from croon to scream, kill-switch staccato electric guitar, explosive slap bass, chaotic energetic rock drums, 113 bpm, F# Industrial",
+      "lyrics": "[Intro - heavy drop D riff and slow cavernous drums]\n\n[Verse 1 - gritty brooding male vocal]\nI drove past our old street at two AM\nSomeone painted the front porch blue again\nYour rusted Ford is gone from the gravel drive\nFunny how a house forgets who lived inside\n\n[Chorus - soaring dark minor harmonies]\nI still keep your number in my phone\nJust in case I ever make it home\nAll the words we never meant to say\nStill follow me down every highway\n\n[Instrumental Break - gritty bass groove and weeping guitar solo]\n\n[Verse 2]\nCoffee gone cold on the dashboard tray\nRadio playing songs from yesterday\nI swore I was done looking in the glass\nHard to outrun the things that never pass\n\n[Chorus]\nI still keep your number in my phone\nJust in case I ever make it home\n\n[Outro - fading feedback and low snare roll]",
+      "banter": [
+        {
+          "who": "Mike Patton Archetype",
+          "text": "No fake poetry on 'EMPTY DRIVEWAY'\u2014just a real story everybody's lived through."
+        },
+        {
+          "who": "Keith Moon Archetype",
+          "text": "Keep the pocket wide at 113 BPM so every word actually lands."
+        }
+      ],
+      "producerNote": "",
+      "audioUrl": "tracks/20261202_2036_clockwork_asylum_empty_driveway.mp3",
+      "createdAt": "2026-12-02T20:36:10.745756+00:00",
+      "seed": 96946542,
+      "durationSec": 75,
+      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
+    },
     {
       "id": "trk_20261202_2002_181",
       "bandId": "band_iron_marrow",
