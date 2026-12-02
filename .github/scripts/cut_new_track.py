@@ -234,33 +234,44 @@ def render_audio_via_acestep(style_tags: str, lyrics: str, duration_sec: int = 4
             api_info = client.view_api(return_format="dict")
             named = api_info.get("named_endpoints", {})
 
-            # Find the generation endpoint dynamically so schema changes don't break runs
-            target_ep = None
+            # Pick the text-to-music generation endpoint (explicitly skip repaint/edit/extend/retake)
+            bad_words = ("repaint", "edit", "extend", "retake", "cover", "lora", "sample")
+            candidates = []
             for ep_name, ep_spec in named.items():
+                ep_low = ep_name.lower()
+                if any(b in ep_low for b in bad_words):
+                    continue
                 params = [p.get("parameter_name", "").lower() for p in ep_spec.get("parameters", [])]
-                if any("lyric" in p for p in params) and any(k in p for p in params for k in ("prompt", "caption", "tag")):
-                    target_ep = (ep_name, ep_spec)
-                    break
+                has_lyric = any("lyric" in p for p in params)
+                has_prompt = any(k in p for p in params for k in ("prompt", "caption", "tag"))
+                if has_lyric and has_prompt:
+                    score = 0
+                    if "text2music" in ep_low or "generate" in ep_low or ep_low == "/__call__":
+                        score += 10
+                    if any("text2music" in str(r).lower() for r in ep_spec.get("returns", [])):
+                        score += 5
+                    candidates.append((score, ep_name, ep_spec))
 
-            if not target_ep:
-                print(f"[ACE-Step] No matching lyrics+prompt endpoint found on {space_id}")
+            if not candidates:
+                print(f"[ACE-Step] No text-to-music endpoint found on {space_id}. Available: {list(named.keys())}", flush=True)
                 continue
 
-            ep_name, ep_spec = target_ep
+            candidates.sort(key=lambda x: x[0], reverse=True)
+            _, ep_name, ep_spec = candidates[0]
             kwargs: dict[str, Any] = {}
             for p in ep_spec.get("parameters", []):
                 pname = p.get("parameter_name", "")
                 low = pname.lower()
-                if "lyric" in low:
+                if low in ("lyrics", "lyric", "text2music_lyrics") or ("lyric" in low and "scale" not in low and "erg" not in low):
                     kwargs[pname] = lyrics
-                elif any(k in low for k in ("prompt", "caption", "tag")):
+                elif low in ("prompt", "caption", "tags", "text2music_prompt") or (any(k in low for k in ("prompt", "caption", "tag")) and "scale" not in low and "erg" not in low):
                     kwargs[pname] = style_tags
                 elif "duration" in low:
                     kwargs[pname] = float(duration_sec)
                 elif p.get("parameter_has_default"):
                     kwargs[pname] = p.get("parameter_default")
 
-            print(f"[ACE-Step] Calling {space_id} {ep_name} ...")
+            print(f"[ACE-Step] Calling {space_id} {ep_name} ...", flush=True)
             result = client.predict(api_name=ep_name, **kwargs)
             audio_file = extract_audio_path(result)
             if audio_file:
