@@ -157,7 +157,7 @@ def write_song_session(band: dict[str, Any], catalog: dict[str, Any], producer_n
             "Return ONLY valid JSON with keys: "
             '{"title":"UPPERCASE SONG TITLE","bpm":92,"key":"Drop D Minor",'
             '"styleTags":"comma-separated music production & vocal tags for ACE-Step",'
-            '"lyrics":"Full lyrics with [Verse 1], [Chorus], [Verse 2], [Chorus], [Bridge] tags (12-18 lines total)",'
+            '"lyrics":"Full song lyrics with Suno/Udio-style bracketed structure & cue tags: [Intro - instrumental cue], [Verse 1 - vocal style cue], [Chorus - stacked harmonies], [Instrumental Break - solo cue], [Verse 2], [Chorus], [Outro] (14-20 lines total)",'
             '"banter":[{"who":"Member Name","text":"1-2 punchy in-character sentences arguing/creating this track"}]}'
         )
         user_msg = (
@@ -241,7 +241,7 @@ def extract_audio_path(result: Any) -> str | None:
     return None
 
 
-def render_audio_via_acestep(style_tags: str, lyrics: str, duration_sec: int = 45) -> pathlib.Path | None:
+def render_audio_via_acestep(style_tags: str, lyrics: str, duration_sec: int = 75, seed: int = -1) -> pathlib.Path | None:
     """Render real-vocal studio audio for $0 via Hugging Face ZeroGPU ACE-Step Spaces."""
     hf_token = os.environ.get("HF_TOKEN", "").strip() or None
 
@@ -256,7 +256,7 @@ def render_audio_via_acestep(style_tags: str, lyrics: str, duration_sec: int = 4
             audio_duration=float(duration_sec),
             infer_step=8,
             guidance_scale=7.0,
-            seed=-1,
+            seed=seed,
             lora_name_or_path="",
             lora_weight=0.8,
             api_name="/generate",
@@ -337,7 +337,8 @@ def main() -> int:
     session = write_song_session(band, catalog, producer_note)
     print(f"[Studio] Track written: {session['title']} ({session['bpm']} BPM, {session['key']})")
 
-    raw_audio = render_audio_via_acestep(session["styleTags"], session["lyrics"], duration_sec=45)
+    seed = random.randint(10000, 99999999)
+    raw_audio = render_audio_via_acestep(session["styleTags"], session["lyrics"], duration_sec=75, seed=seed)
     if not raw_audio:
         print("[Studio] Free HF ZeroGPU Space was busy or rate-limited. Exiting cleanly without corrupting catalog.", file=sys.stderr)
         return 1
@@ -361,7 +362,9 @@ def main() -> int:
         "producerNote": producer_note,
         "audioUrl": f"tracks/{mp3_path.name}",
         "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "engine": "Free OpenRouter + HF ZeroGPU ACE-Step",
+        "seed": seed,
+        "durationSec": 75,
+        "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5",
     }
 
     tracks = [entry] + catalog.get("tracks", [])
