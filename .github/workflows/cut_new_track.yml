@@ -1,0 +1,56 @@
+name: Cut New Band Track (Every 12 Hours - Free AI Studio)
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+    inputs:
+      band_id:
+        description: "Band to record (auto, iron_marrow, clockwork_asylum, zion_static)"
+        required: false
+        default: "auto"
+      producer_note:
+        description: "Optional Producer note from Dmitry (e.g. 'Go heavier and faster on this one')"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  cut-track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ffmpeg and Python dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet gradio_client requests
+
+      - name: Run 4-Model Songwriting Room & Free ACE-Step Audio Render
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          BAND_ID: ${{ github.event.inputs.band_id || 'auto' }}
+          PRODUCER_NOTE: ${{ github.event.inputs.producer_note || '' }}
+        run: python3 .github/scripts/cut_new_track.py
+
+      - name: Commit and push new studio track
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tracks/ catalog.json
+          if git diff --cached --quiet; then
+            echo "No new track files generated."
+          else
+            git commit -m "Studio session: cut new autonomous AI Supergroup track"
+            git push
+          fi
