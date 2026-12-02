@@ -10,7 +10,9 @@
 """
 from __future__ import annotations
 
+import base64
 import datetime
+import tempfile
 import json
 import os
 import pathlib
@@ -207,13 +209,30 @@ def write_song_session(band: dict[str, Any], catalog: dict[str, Any], producer_n
 
 
 def extract_audio_path(result: Any) -> str | None:
-    if isinstance(result, str) and os.path.exists(result):
-        return result
+    if isinstance(result, str):
+        if os.path.exists(result):
+            return result
+        if result.startswith("data:audio/") and ";base64," in result:
+            header, b64_data = result.split(";base64,", 1)
+            ext = ".wav" if "wav" in header else ".mp3"
+            tmp = tempfile.NamedTemporaryFile(delete=False, suffix=ext)
+            tmp.write(base64.b64decode(b64_data))
+            tmp.close()
+            print(f"[ACE-Step] Decoded base64 audio ({os.path.getsize(tmp.name)} bytes) -> {tmp.name}", flush=True)
+            return tmp.name
+        if result.startswith(("http://", "https://")):
+            r = requests.get(result, timeout=120)
+            if r.ok and len(r.content) > 1000:
+                tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".wav")
+                tmp.write(r.content)
+                tmp.close()
+                return tmp.name
     if isinstance(result, dict):
         for k in ("path", "url", "name"):
             v = result.get(k)
-            if isinstance(v, str) and os.path.exists(v):
-                return v
+            found = extract_audio_path(v)
+            if found:
+                return found
     if isinstance(result, (list, tuple)):
         for item in result:
             found = extract_audio_path(item)
