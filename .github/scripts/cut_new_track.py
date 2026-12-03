@@ -204,7 +204,7 @@ def call_openrouter_free(prompt: str, system: str, api_key: str) -> str:
             )
             if resp.ok:
                 data = resp.json()
-                text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
+                text = (data.get("choices", [{}])[0].get("message", {}).get("content") or "")
                 if text.strip():
                     print(f"[OpenRouter] Success via {m}", flush=True)
                     return text.strip()
