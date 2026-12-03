@@ -14,7 +14,7 @@
       "banter": [
         {
           "who": "Mike Patton Archetype",
-          "text": "No fake poetry on 'EMPTY DRIVEWAY'—just a real story everybody's lived through."
+          "text": "No fake poetry on 'EMPTY DRIVEWAY'âjust a real story everybody's lived through."
         },
         {
           "who": "Keith Moon Archetype",
@@ -27,31 +27,6 @@
       "seed": 96946542,
       "durationSec": 75,
       "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
-    },
-    {
-      "id": "trk_20261202_2002_181",
-      "bandId": "band_iron_marrow",
-      "bandName": "IRON MARROW",
-      "genre": "90s Seattle Dark Grunge / Sludge Funk-Metal",
-      "title": "SHATTERED CROWN",
-      "bpm": 108,
-      "key": "Drop D Minor",
-      "styleTags": "90s grunge metal, dark heavy alternative rock, gritty brooding male lead vocals with eerie minor harmonies, drop D distorted electric guitar riffs, slap funk-metal bass, thunderous cavernous live rock drums, raw analog studio mix, 108 bpm, Drop D Minor",
-      "lyrics": "[Verse 1]\nCopper taste on a broken wire, four ghosts shouting in the dark\nHeavy footsteps in the stairwell, striking matches for a spark\n[Chorus]\nGrind the iron down to bone, turn the cathode till it bleeds\nNo polite machine can hold this thunder when the amps break free\n[Bridge]\nDrop the tuning past the mud, let the crooked bassline bite",
-      "banter": [
-        {
-          "who": "John Bonham Archetype",
-          "text": "Count it in at 108 BPM — this one is called SHATTERED CROWN."
-        },
-        {
-          "who": "Layne Staley Archetype",
-          "text": "Dim the lights in the vocal booth. Rolling tape in one take."
-        }
-      ],
-      "producerNote": "",
-      "audioUrl": "tracks/20261202_2002_iron_marrow_shattered_crown.mp3",
-      "createdAt": "2026-12-02T20:02:25.709846+00:00",
-      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step"
     }
   ]
 }
