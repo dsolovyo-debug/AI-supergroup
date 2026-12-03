@@ -1,6 +1,25 @@
 {
-  "updatedAt": "2026-12-03T15:55:36.145019+00:00",
+  "updatedAt": "2026-12-03T16:11:58.968453+00:00",
   "tracks": [
+    {
+      "id": "trk_20261203_1611_769",
+      "bandId": "band_zion_static",
+      "bandName": "ZION STATIC (REGGAE)",
+      "genre": "Roots & Dub Reggae",
+      "title": "RIVERS MEET",
+      "bpm": 82,
+      "key": "G Minor",
+      "sonicDirection": "classic soulful 70s Kingston roots reggae one-drop with warm organ bubble and heartfelt chorus",
+      "styleTags": "authentic Jamaican roots reggae, soulful warm male reggae lead vocals with organic harmony backing, crisp clean offbeat skank electric guitar, deep round warm sub-bass, classic one-drop kick and cross-stick rimshot, analog Kingston spring reverb, classic soulful 70s Kingston roots reggae one-drop with warm organ bubble and heartfelt chorus, classic 70s Kingston roots reggae, one-drop drum pattern with rimshot on three, warm Hammond organ bubble on offbeats, deep melodic bassline, skanking rhythm guitar chops, Nyabinghi hand drums undercurrent, soulful male lead vocal with female backing harmonies, dubwise spring reverb on snare, analog tape saturation, Lee Perry Black Ark production aesthetic",
+      "lyrics": "[Intro]\nBass walks slow, organ swells\nDrum drops one, the rhythm tells\n\n[Verse 1]\nMorning breaks on dusty road\nChildren laugh with heavy load\nEvery step a prayer said\nEvery breath is daily bread\n\n[Chorus]\nRivers meet in the valley low\nWhere the living waters flow\nOne heart, one song, one steady beat\nRivers meet where the people meet\n\n[Verse 2]\nOld man sits beneath the tree\nTeaching youth what eyes can't see\nStrength don't shout, strength don't boast\nStrength is what you carry most\n\n[Chorus]\nRivers meet in the valley low\nWhere the living waters flow\nOne heart, one song, one steady beat\nRivers meet where the people meet\n\n[Bridge]\nNo wall too high, no road too long\nThe same blood sings the same song\nFrom mountain peak to ocean shore\nWe are more than we were before\n\n[Chorus]\nRivers meet in the valley low\nWhere the living waters flow\nOne heart, one song, one steady beat\nRivers meet where the people meet\n\n[Outro]\nRivers meet...\nWhere the people meet...\nOne heart...\nOne song...\nSteady beat...",
+      "banter": [],
+      "producerNote": "JAM SESSION: Read your band journal, break out of your comfort zone, and invent a bold, innovative new groove and meaningful song you haven't tried yet.",
+      "audioUrl": "tracks/20261203_1611_zion_static_rivers_meet.mp3",
+      "createdAt": "2026-12-03T16:11:58.968453+00:00",
+      "seed": 5068532,
+      "durationSec": 75,
+      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
+    },
     {
       "id": "trk_20261203_1555_142",
       "bandId": "band_zion_static",
