@@ -122,7 +122,36 @@ BANDS = [
             {"slot": "Drums", "archetype": "Carlton Barrett Archetype"},
         ],
     },
+    {
+        "id": "band_mudhollow",
+        "short_id": "mudhollow",
+        "name": "MUDHOLLOW (GRUNGE)",
+        "genre": "90s Seattle Grunge & Heavy Alternative",
+        "style_tags_base": "authentic 1992 Seattle grunge rock, quiet-loud dynamic shifts, soaring gravelly Chris Cornell style male lead vocals with dark minor vocal harmonies, heavy drop-D fuzz distorted electric guitar riffs, melodic fuzzy punk-grunge bass, thunderous live garage rock drums, raw analog tape production",
+        "sonic_directions": [
+            "quiet-loud Seattle grunge anthem with clean chorus-drenched verse erupting into towering fuzz guitar chorus",
+            "slow rain-soaked drop-D acoustic-to-electric dirge with haunting stacked minor vocal harmonies",
+            "brooding odd-meter 5/4 Soundgarden-style heavy rock groove with soaring gravelly chorus",
+            "raw high-energy 1991 Pacific Northwest punk-grunge garage stomper with thunderous snare cracks",
+            "stripped-down late-night unplugged grunge ballad with raw acoustic guitar and aching vocal delivery",
+        ],
+        "lyric_craft": (
+            "Channel the raw, aching honesty of Chris Cornell (Soundgarden), Kurt Cobain (Nirvana), "
+            "and Jerry Cantrell (Alice in Chains): vivid Pacific Northwest everyday imagery (rain on "
+            "windshields, rusted keys, cheap motel neon, cracked pavement), quiet vulnerable verse lines "
+            "that erupt into a cathartic, unforgettable chorus hook. Zero corporate buzzwords, zero clichés."
+        ),
+        "bpm_range": (76, 122),
+        "keys": ["Drop D Minor", "C# Minor", "E Minor", "A Minor"],
+        "members": [
+            {"slot": "Lead Vocals", "archetype": "Chris Cornell Archetype"},
+            {"slot": "Lead Guitar", "archetype": "Jerry Cantrell Archetype"},
+            {"slot": "Bass", "archetype": "Krist Novoselic Archetype"},
+            {"slot": "Drums", "archetype": "Dave Grohl Archetype"},
+        ],
+    },
 ]
+
 
 BANNED_CLICHES = (
     "neon, static, cathode, shadows, chains, kingdom, copper wire, marrow, echoes, embers, "
@@ -247,10 +276,12 @@ def write_song_session(
                 "- Return ONLY valid JSON preserving all keys."
             )
             raw_final = call_openrouter_free(f"Elevate these lyrics and return clean JSON:\n{raw_draft}", polish_system, api_key) or raw_draft
-            match = re.search(r"\{[\s\S]*\}", raw_final) or re.search(r"\{[\s\S]*\}", raw_draft)
+            clean_final = re.sub(r"<think>[\s\S]*?</think>", "", raw_final).strip()
+            clean_draft = re.sub(r"<think>[\s\S]*?</think>", "", raw_draft).strip()
+            match = re.search(r"\{[\s\S]*\}", clean_final) or re.search(r"\{[\s\S]*\}", clean_draft)
             if match:
                 try:
-                    parsed = json.loads(match.group(0))
+                    parsed = json.loads(match.group(0), strict=False)
                     if parsed.get("title") and parsed.get("lyrics"):
                         parsed.setdefault("bpm", bpm)
                         parsed.setdefault("key", key)
