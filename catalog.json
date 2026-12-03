@@ -2,33 +2,6 @@
   "updatedAt": "2026-12-03T03:18:22.280861+00:00",
   "tracks": [
     {
-      "id": "trk_20261203_0318_679",
-      "bandId": "band_zion_static",
-      "bandName": "ZION STATIC (REGGAE)",
-      "genre": "Roots & Dub Reggae",
-      "title": "FRIDAY PORCH LIGHT",
-      "bpm": 82,
-      "key": "G Minor",
-      "styleTags": "authentic Jamaican roots reggae, warm soulful male reggae lead vocals with dub tape echo, crisp clean offbeat skank electric guitar chops, deep round warm sub-bass, classic one-drop kick and rimshot drums, spring reverb, analog Kingston dub studio, 82 bpm, G Minor",
-      "lyrics": "[Intro - warm one-drop rimshot and clean offbeat guitar]\n\n[Verse 1 - warm soulful roots vocal]\nFive long days under a heavy sun\nCounting every dollar till the week is done\nScreen door swings and the kettle starts to sing\nFunny how a quiet night fixes everything\n\n[Chorus - soulful roots harmonies]\nLeave the worries by the front gate\nWe are still standing, never too late\nPass the plate around the porch light\nEverything is gonna be alright\n\n[Verse 2]\nOld man laughing at the radio news\nKids barefoot dancing out of their shoes\nRain rolls off the roof into the yard\nGood hearts stay soft even when times get hard\n\n[Chorus]\nLeave the worries by the front gate\nWe are still standing, never too late\n\n[Outro - fading dub bass and spring reverb]",
-      "banter": [
-        {
-          "who": "Bob Marley Archetype",
-          "text": "No fake poetry on 'FRIDAY PORCH LIGHT'\u2014just a real story everybody's lived through."
-        },
-        {
-          "who": "Carlton Barrett Archetype",
-          "text": "Keep the pocket wide at 82 BPM so every word actually lands."
-        }
-      ],
-      "producerNote": "",
-      "audioUrl": "tracks/20261203_0318_zion_static_friday_porch_light.mp3",
-      "createdAt": "2026-12-03T03:18:22.280861+00:00",
-      "seed": 54660207,
-      "durationSec": 75,
-      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
-    },
-    {
       "id": "trk_20261202_2036_107",
       "bandId": "band_clockwork_asylum",
       "bandName": "CLOCKWORK ASYLUM",
@@ -41,7 +14,7 @@
       "banter": [
         {
           "who": "Mike Patton Archetype",
-          "text": "No fake poetry on 'EMPTY DRIVEWAY'\u2014just a real story everybody's lived through."
+          "text": "No fake poetry on 'EMPTY DRIVEWAY'—just a real story everybody's lived through."
         },
         {
           "who": "Keith Moon Archetype",
@@ -68,7 +41,7 @@
       "banter": [
         {
           "who": "John Bonham Archetype",
-          "text": "Count it in at 108 BPM \u2014 this one is called SHATTERED CROWN."
+          "text": "Count it in at 108 BPM — this one is called SHATTERED CROWN."
         },
         {
           "who": "Layne Staley Archetype",
