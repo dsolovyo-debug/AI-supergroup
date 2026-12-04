@@ -1,6 +1,30 @@
 {
-  "updatedAt": "2026-12-03T16:11:58.968453+00:00",
+  "updatedAt": "2026-12-04T00:43:01.029453+00:00",
   "tracks": [
+    {
+      "id": "trk_20261204_0043_422",
+      "bandId": "band_mudhollow",
+      "bandName": "MUDHOLLOW (GRUNGE)",
+      "genre": "90s Seattle Grunge & Heavy Alternative",
+      "title": "WATER LINE",
+      "bpm": 122,
+      "key": "D Minor",
+      "sonicDirection": "stripped-down late-night unplugged grunge ballad with raw acoustic guitar and aching vocal delivery",
+      "styleTags": "authentic 1992 Seattle grunge rock, quiet-loud dynamic shifts, soaring gravelly Chris Cornell style male lead vocals with dark minor vocal harmonies, heavy drop-D fuzz distorted electric guitar riffs, melodic fuzzy punk-grunge bass, thunderous live garage rock drums, raw analog tape production, stripped-down late-night unplugged grunge ballad with raw acoustic guitar and aching vocal delivery, acoustic grunge ballad, drop D tuning, raw vulnerable vocals, fingerpicked guitar, intimate room ambience, dynamic verse-chorus contrast, cathartic chorus swell, 90s Seattle unplugged sound, minimal production, aching falsetto cracks",
+      "lyrics": "[Intro]\n(Drop D guitar - slow arpeggios, rain on window)\n\n[Verse 1]\nWoke up shaking\nDamp sheets cling\nLandlord knocking\nRent past due\nCigarette burns\nKitchen floor\nRadio plays\nSongs I wrote\n\n[Chorus]\nAnd the water line rises\nAbove my knees\nWater line rises\nDrown what I need\nLet it rise\nLet it rise\n\n[Instrumental Break]\n(Guitar opens up - heavy strums, feedback hum)\n\n[Verse 2]\nEx-girl's number\nFaded ink\nBottle empty\nSink full of dishes\nGrey sky pressing\nWindow flat\nDog next door won't\nStop barking\n\n[Chorus]\nAnd the water line rises\nAbove my knees\nWater line rises\nDrown what I need\nLet it rise\nLet it rise\n\n[Outro]\nWater line\nWater line\nI'm still breathing\nI'm still breathing\n(Fingerpicking fades - last chord rings out)",
+      "banter": [
+        {
+          "who": "Guitarist",
+          "text": "That final chord rang for forty seconds \u2014 engineer didn't cut it."
+        }
+      ],
+      "producerNote": "",
+      "audioUrl": "tracks/20261204_0043_mudhollow_water_line.mp3",
+      "createdAt": "2026-12-04T00:43:01.029453+00:00",
+      "seed": 59327332,
+      "durationSec": 75,
+      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
+    },
     {
       "id": "trk_20261203_1611_769",
       "bandId": "band_zion_static",
