@@ -620,7 +620,14 @@
     }
 
     function esc(str) {
-      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      // Claude v15.1: also escape quotes so values are safe inside attributes; 0 stays "0"
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function escapeHtml(str) { return esc(str); } // Claude v15.1: kept under the name the earlier security fixes used
+    function safeUrl(u) {
+      // Claude v15.1: only relative paths or https links in href (blocks javascript: URLs from a crafted catalog)
+      const s = String(u ?? "").trim();
+      return (/^https:\/\//i.test(s) || (/^[\w./-]+$/.test(s) && !/^[a-z][\w+.-]*:/i.test(s))) ? esc(s) : "#";
     }
 
     async function fetchCatalog(silent = false) {
@@ -695,10 +702,10 @@
         const dStr = e.date ? new Date(e.date).toLocaleDateString() : "";
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
-            <span class="font-black uppercase text-amber-400">Session #${e.session} · ${esc(e.title)}</span>
-            <span class="text-[10px] font-mono text-zinc-500">${dStr}</span>
+            <span class="font-black uppercase text-amber-400">Session #${esc(e.session)} · ${esc(e.title)}</span>
+            <span class="text-[10px] font-mono text-zinc-500">${esc(dStr)}</span>
           </div>
-          <div class="text-[11px] font-mono text-emerald-300">${e.bpm || ""} BPM · ${esc(e.key || "")} · ${esc(e.sonicDirection || "")}</div>
+          <div class="text-[11px] font-mono text-emerald-300">${esc(e.bpm || "")} BPM · ${esc(e.key || "")} · ${esc(e.sonicDirection || "")}</div>
           <p class="text-zinc-300 leading-snug">${esc(e.reflection)}</p>
           <p class="text-[11px] text-purple-300"><strong>Next goal:</strong> ${esc(e.nextGoal)}</p>
         `;
@@ -767,17 +774,17 @@
         card.className = `rounded-xl border p-3 space-y-2 transition ${isCurrent ? "bg-[#1c1e2a] border-amber-500/60" : "bg-[#181a24] border-white/[0.08]"}`;
         card.innerHTML = `
           <div class="flex items-center gap-3">
-            <button type="button" data-play="${trk.id}" class="play-rel-btn w-11 h-11 rounded-xl bg-gradient-to-br ${grads[idx % 3]} border border-white/15 flex items-center justify-center text-white font-black text-sm shrink-0">
+            <button type="button" data-play="${esc(trk.id)}" class="play-rel-btn w-11 h-11 rounded-xl bg-gradient-to-br ${grads[idx % 3]} border border-white/15 flex items-center justify-center text-white font-black text-sm shrink-0">
               ${isNowPlaying ? "&#10074;&#10074;" : "&#9654;"}
             </button>
             <div class="min-w-0 flex-1">
               <div class="text-[10px] font-black uppercase text-amber-400 truncate">${esc(trk.bandName)}</div>
               <div class="text-sm font-black text-white uppercase truncate">${esc(trk.title)}</div>
-              <div class="text-[10px] font-mono text-zinc-400">${trk.bpm || ""} BPM · ${esc(trk.key || "")}</div>
+              <div class="text-[10px] font-mono text-zinc-400">${esc(trk.bpm || "")} BPM · ${esc(trk.key || "")}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-fav="${trk.id}" class="fav-rel-btn w-8 h-8 rounded-lg border text-sm ${isFav ? "bg-amber-500/20 text-amber-400 border-amber-500/50" : "bg-zinc-900 text-zinc-500 border-white/[0.08]"}" title="Favorite">&#9733;</button>
-              <button type="button" data-del="${trk.id}" class="del-rel-btn w-8 h-8 rounded-lg bg-zinc-900 hover:bg-red-950 text-zinc-400 hover:text-red-400 border border-white/[0.08] text-xs font-bold" title="Delete song">&#128465;</button>
+              <button type="button" data-fav="${esc(trk.id)}" class="fav-rel-btn w-8 h-8 rounded-lg border text-sm ${isFav ? "bg-amber-500/20 text-amber-400 border-amber-500/50" : "bg-zinc-900 text-zinc-500 border-white/[0.08]"}" title="Favorite">&#9733;</button>
+              <button type="button" data-del="${esc(trk.id)}" class="del-rel-btn w-8 h-8 rounded-lg bg-zinc-900 hover:bg-red-950 text-zinc-400 hover:text-red-400 border border-white/[0.08] text-xs font-bold" title="Delete song">&#128465;</button>
             </div>
           </div>
           <details class="text-xs text-zinc-300 bg-zinc-950/70 border border-white/[0.08]/80 rounded-lg px-2.5 py-2">
@@ -787,8 +794,8 @@
             </summary>
             <pre class="whitespace-pre-wrap font-mono text-[11px] text-zinc-300 mt-2 leading-relaxed">${esc(trk.lyrics)}</pre>
             <div class="flex gap-2 mt-2 pt-2 border-t border-white/[0.08]">
-              <a href="${trk.audioUrl}" download class="px-2 py-1 rounded bg-zinc-800 text-[10px] font-bold text-emerald-300">Download MP3</a>
-              <button type="button" data-cover="${trk.id}" class="cover-rel-btn px-2 py-1 rounded bg-zinc-800 text-[10px] font-bold text-amber-300">Cover w/ Another Band</button>
+              <a href="${safeUrl(trk.audioUrl)}" download class="px-2 py-1 rounded bg-zinc-800 text-[10px] font-bold text-emerald-300">Download MP3</a>
+              <button type="button" data-cover="${esc(trk.id)}" class="cover-rel-btn px-2 py-1 rounded bg-zinc-800 text-[10px] font-bold text-amber-300">Cover w/ Another Band</button>
             </div>
           </details>
         `;
@@ -824,17 +831,17 @@
         card.className = "rounded-xl bg-[#181a23] border border-white/[0.08] p-2.5 flex flex-col gap-2";
         card.innerHTML = `
           <div class="flex items-center gap-2.5">
-            <img src="${m.portrait}" alt="${m.name}" class="w-11 h-11 rounded-lg object-cover border border-zinc-700 shrink-0" />
+            <img src="${esc(m.portrait)}" alt="${esc(m.name)}" class="w-11 h-11 rounded-lg object-cover border border-zinc-700 shrink-0" />
             <div class="min-w-0 flex-1">
-              <div class="text-[10px] font-bold uppercase text-amber-400">${m.slot} · ${m.model}</div>
-              <div class="text-xs font-extrabold text-white truncate">${m.name}</div>
-              <div class="text-[10px] text-zinc-400 truncate">${m.flaw}</div>
+              <div class="text-[10px] font-bold uppercase text-amber-400">${esc(m.slot)} · ${esc(m.model)}</div>
+              <div class="text-xs font-extrabold text-white truncate">${esc(m.name)}</div>
+              <div class="text-[10px] text-zinc-400 truncate">${esc(m.flaw)}</div>
             </div>
           </div>
           <div class="flex items-center justify-between gap-1.5">
-            <input type="range" min="0" max="100" value="${Math.round(m.volume * 100)}" data-vol="${m.id}" class="vol-slider flex-1 h-1 cursor-pointer" />
-            <button type="button" data-mute="${m.id}" class="mute-btn w-6 h-6 rounded text-[10px] font-black border ${m.muted ? "bg-red-600 text-white border-red-500" : "bg-zinc-900 text-zinc-400 border-zinc-700"}">M</button>
-            <button type="button" data-swap="${m.id}" class="swap-btn px-2 h-6 rounded text-[10px] font-bold bg-zinc-800 text-zinc-200 border border-zinc-700">Swap</button>
+            <input type="range" min="0" max="100" value="${Math.round(m.volume * 100)}" data-vol="${esc(m.id)}" class="vol-slider flex-1 h-1 cursor-pointer" />
+            <button type="button" data-mute="${esc(m.id)}" class="mute-btn w-6 h-6 rounded text-[10px] font-black border ${m.muted ? "bg-red-600 text-white border-red-500" : "bg-zinc-900 text-zinc-400 border-zinc-700"}">M</button>
+            <button type="button" data-swap="${esc(m.id)}" class="swap-btn px-2 h-6 rounded text-[10px] font-bold bg-zinc-800 text-zinc-200 border border-zinc-700">Swap</button>
           </div>
         `;
         grid.appendChild(card);
@@ -853,7 +860,7 @@
         const m = band.members.find(x => x.id === id);
         const row = document.createElement("div");
         row.className = "flex items-center gap-2";
-        row.innerHTML = `<div class="w-14 text-[10px] font-bold uppercase text-zinc-400 shrink-0">${m.slot}</div>`;
+        row.innerHTML = `<div class="w-14 text-[10px] font-bold uppercase text-zinc-400 shrink-0">${esc(m.slot)}</div>`;
         const cells = document.createElement("div");
         cells.className = "grid gap-1 flex-1";
         cells.style.gridTemplateColumns = "repeat(16, minmax(0, 1fr))";
@@ -1193,10 +1200,10 @@
         card.className = `rounded-xl p-3 border flex items-center justify-between gap-2 ${hired ? "bg-emerald-500/10 border-emerald-500/50" : "bg-[#1b1d26] border-white/[0.08]"}`;
         card.innerHTML = `
           <div class="min-w-0">
-            <div class="text-xs font-extrabold text-white">${c.name} <span class="text-[10px] font-mono text-amber-400">(${c.modelLabel})</span></div>
-            <div class="text-[11px] text-zinc-400">${c.moniker} · ${c.flaw}</div>
+            <div class="text-xs font-extrabold text-white">${esc(c.name)} <span class="text-[10px] font-mono text-amber-400">(${esc(c.modelLabel)})</span></div>
+            <div class="text-[11px] text-zinc-400">${esc(c.moniker)} · ${esc(c.flaw)}</div>
           </div>
-          <button type="button" data-hire="${c.id}" class="hire-btn px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${hired ? "bg-emerald-500 text-black" : "bg-amber-500 text-black"}">${hired ? "Active" : "Hire"}</button>
+          <button type="button" data-hire="${esc(c.id)}" class="hire-btn px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${hired ? "bg-emerald-500 text-black" : "bg-amber-500 text-black"}">${hired ? "Active" : "Hire"}</button>
         `;
         list.appendChild(card);
       });
@@ -1268,7 +1275,7 @@
             : "w-full p-2.5 rounded-xl bg-[#1b1e29] hover:bg-[#232736] border border-white/[0.07] hover:border-white/[0.15] flex items-center justify-between gap-3 text-left transition";
           row.innerHTML = `
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${m.grad} border flex items-center justify-center font-black text-xs tracking-wider shrink-0">${m.mono}</div>
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${m.grad} border flex items-center justify-center font-black text-xs tracking-wider shrink-0">${esc(m.mono)}</div>
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="font-black text-xs sm:text-sm uppercase text-white truncate">${esc(cleanName)}</span>
