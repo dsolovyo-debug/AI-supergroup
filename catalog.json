@@ -1,6 +1,34 @@
 {
-  "updatedAt": "2026-12-04T20:36:30.824470+00:00",
+  "updatedAt": "2026-12-04T22:09:01.987869+00:00",
   "tracks": [
+    {
+      "id": "trk_20261204_2209_270",
+      "bandId": "band_iron_marrow",
+      "bandName": "IRON MARROW",
+      "genre": "Dark Alternative Grunge / Sludge Funk-Metal",
+      "title": "TEETH IN THE DIRT",
+      "bpm": 116,
+      "key": "Drop D Minor",
+      "sonicDirection": "tense odd-meter psychedelic rock jam with swirling guitar feedback and stark vocals",
+      "styleTags": "90s Seattle grunge rock, heavy alternative metal, raw brooding male lead vocals with haunting stacked minor harmonies, drop D distorted guitar, gritty bass groove, cavernous live rock drums, warm analog tape, tense odd-meter psychedelic rock jam with swirling guitar feedback and stark vocals, 116 bpm, Drop D Minor",
+      "lyrics": "[Intro - elastic slap bass locking onto heavy swung kick drum]\n\n[Verse 1 - raw gravelly rock vocal]\nSmile real wide for the crooked crown\nWatch them build it just to tear it down\nPay your rent in sweat and bone\nCall a rented cage a home\n\n[Chorus - explosive heavy harmonies]\nBite the dust and spit it back\nStill standing on the rail track\nNo forgiveness, no retreat\nHear the thunder under my feet\n\n[Instrumental Break - wild slap bass and screaming pinch harmonics]\n\n[Chorus]\nBite the dust and spit it back\nStill standing on the rail track\n\n[Outro - slamming floor tom]",
+      "banter": [
+        {
+          "who": "Layne Staley Archetype",
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
+        },
+        {
+          "who": "John Bonham Archetype",
+          "text": "New groove direction today: tense odd-meter psychedelic rock jam with swirling guitar feedback and stark vocals."
+        }
+      ],
+      "producerNote": "",
+      "audioUrl": "tracks/20261204_2209_iron_marrow_teeth_in_the_dirt.mp3",
+      "createdAt": "2026-12-04T22:09:01.987869+00:00",
+      "seed": 91399438,
+      "durationSec": 75,
+      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
+    },
     {
       "id": "trk_20261204_2036_398",
       "bandId": "band_clockwork_asylum",
