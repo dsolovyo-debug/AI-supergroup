@@ -27,6 +27,26 @@ jobs:
           GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
         run: python3 .github/scripts/sync_from_drive.py
 
+      # Safety guard (Claude, 2026-12-04, Dmitry's request): check the synced files BEFORE
+      # committing. If any check fails, this job stops here and main (the live site) is unchanged.
+      - name: Set up Node.js for the safety guard
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install headless Chromium for the safety guard
+        # installed outside the repo so node_modules is never committed
+        run: |
+          npm install --prefix "$RUNNER_TEMP/guard" --no-package-lock playwright@1.49.1
+          "$RUNNER_TEMP/guard/node_modules/.bin/playwright" install --with-deps chromium
+
+      - name: "Safety guard: script syntax, page load, crafted session/catalog XSS"
+        run: NODE_PATH="$RUNNER_TEMP/guard/node_modules" node .github/scripts/studio_guard.js index.html
+
+      - name: "Safety guard: track cutter compiles"
+        run: |
+          if [ -f .github/scripts/cut_new_track.py ]; then python3 -m py_compile .github/scripts/cut_new_track.py && echo "ok: cut_new_track.py compiles"; fi
+
       - name: Commit and push changes
         id: git_push
         run: |
