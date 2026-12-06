@@ -1,6 +1,34 @@
 {
-  "updatedAt": "2026-12-05T20:12:38.864156+00:00",
+  "updatedAt": "2026-12-06T06:53:36.453736+00:00",
   "tracks": [
+    {
+      "id": "trk_20261206_0653_957",
+      "bandId": "band_clockwork_asylum",
+      "bandName": "CLOCKWORK ASYLUM",
+      "genre": "Avant-Garde Funk-Metal & Experimental Rock",
+      "title": "TEETH IN THE DIRT",
+      "bpm": 128,
+      "key": "F# Minor",
+      "sonicDirection": "frantic high-energy funk-punk riot with staccato guitar and manic vocal switches",
+      "styleTags": "experimental funk metal, avant-garde alternative rock, expressive theatrical male vocals shifting from smooth croon to gritty bark, syncopated electric guitar riffs, punchy slap bass, explosive live drums, frantic high-energy funk-punk riot with staccato guitar and manic vocal switches, 128 bpm, F# Minor",
+      "lyrics": "[Intro - elastic slap bass locking onto heavy swung kick drum]\n\n[Verse 1 - raw gravelly rock vocal]\nSmile real wide for the crooked crown\nWatch them build it just to tear it down\nPay your rent in sweat and bone\nCall a rented cage a home\n\n[Chorus - explosive heavy harmonies]\nBite the dust and spit it back\nStill standing on the rail track\nNo forgiveness, no retreat\nHear the thunder under my feet\n\n[Instrumental Break - wild slap bass and screaming pinch harmonics]\n\n[Chorus]\nBite the dust and spit it back\nStill standing on the rail track\n\n[Outro - slamming floor tom]",
+      "banter": [
+        {
+          "who": "Mike Patton Archetype",
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
+        },
+        {
+          "who": "Keith Moon Archetype",
+          "text": "New groove direction today: frantic high-energy funk-punk riot with staccato guitar and manic vocal switches."
+        }
+      ],
+      "producerNote": "",
+      "audioUrl": "tracks/20261206_0653_clockwork_asylum_teeth_in_the_dirt.mp3",
+      "createdAt": "2026-12-06T06:53:36.453736+00:00",
+      "seed": 6772894,
+      "durationSec": 75,
+      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
+    },
     {
       "id": "trk_20261205_2012_892",
       "bandId": "band_iron_marrow",
