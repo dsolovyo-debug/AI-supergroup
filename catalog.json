@@ -15,7 +15,7 @@
       "banter": [
         {
           "who": "Mike Patton Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
         },
         {
           "who": "Keith Moon Archetype",
@@ -43,7 +43,7 @@
       "banter": [
         {
           "who": "Bob Marley Archetype",
-          "text": "Stripped away the filler on 'SUNRISE ON THE HILL'\u2014every line has to mean something."
+          "text": "Stripped away the filler on 'SUNRISE ON THE HILL'—every line has to mean something."
         },
         {
           "who": "Carlton Barrett Archetype",
@@ -71,7 +71,7 @@
       "banter": [
         {
           "who": "Mike Patton Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
         },
         {
           "who": "Keith Moon Archetype",
@@ -99,7 +99,7 @@
       "banter": [
         {
           "who": "Layne Staley Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
         },
         {
           "who": "John Bonham Archetype",
@@ -127,7 +127,7 @@
       "banter": [
         {
           "who": "Chris Cornell Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
         },
         {
           "who": "Dave Grohl Archetype",
@@ -155,7 +155,7 @@
       "banter": [
         {
           "who": "Layne Staley Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
         },
         {
           "who": "John Bonham Archetype",
@@ -183,7 +183,7 @@
       "banter": [
         {
           "who": "Mike Patton Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
         },
         {
           "who": "Keith Moon Archetype",
@@ -211,7 +211,7 @@
       "banter": [
         {
           "who": "Chris Cornell Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
         },
         {
           "who": "Dave Grohl Archetype",
@@ -239,7 +239,7 @@
       "banter": [
         {
           "who": "Guitarist",
-          "text": "That final chord rang for forty seconds \u2014 engineer didn't cut it."
+          "text": "That final chord rang for forty seconds — engineer didn't cut it."
         }
       ],
       "producerNote": "",
@@ -269,34 +269,6 @@
       "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
     },
     {
-      "id": "trk_20261203_1555_142",
-      "bandId": "band_zion_static",
-      "bandName": "ZION STATIC (REGGAE)",
-      "genre": "Roots & Dub Reggae",
-      "title": "SUNRISE ON THE HILL",
-      "bpm": 68,
-      "key": "G Minor",
-      "sonicDirection": "spacious late-night dub reggae with heavy tape delay, deep sub-bass drops, and chant vocals",
-      "styleTags": "authentic Jamaican roots reggae, soulful warm male reggae lead vocals with organic harmony backing, crisp clean offbeat skank electric guitar, deep round warm sub-bass, classic one-drop kick and cross-stick rimshot, analog Kingston spring reverb, spacious late-night dub reggae with heavy tape delay, deep sub-bass drops, and chant vocals, 68 bpm, G Minor",
-      "lyrics": "[Intro - militant steppers drum beat and crisp skank guitar]\n\n[Verse 1 - soulful roots lead]\nDarkest hour always breaks into gold\nTruth is the story that never grows old\nLift up your brother when the road gets steep\nPromises made are the promises we keep\n\n[Chorus - call and response roots harmonies]\nOh, sunrise coming over the hill\nCannot break a righteous will\nSing it together, let the spirit rise\nNo more clouds across our eyes\n\n[Instrumental Break - dub tape echo and horn stabs]\n\n[Chorus]\nOh, sunrise coming over the hill\nCannot break a righteous will\n\n[Outro - fading sub-bass]",
-      "banter": [
-        {
-          "who": "Bob Marley Archetype",
-          "text": "Stripped away the filler on 'SUNRISE ON THE HILL'\u2014every line has to mean something."
-        },
-        {
-          "who": "Carlton Barrett Archetype",
-          "text": "New groove direction today: spacious late-night dub reggae with heavy tape delay, deep sub-bass drops, and chant vocals."
-        }
-      ],
-      "producerNote": "",
-      "audioUrl": "tracks/20261203_1555_zion_static_sunrise_on_the_hill.mp3",
-      "createdAt": "2026-12-03T15:55:36.145019+00:00",
-      "seed": 92406287,
-      "durationSec": 75,
-      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
-    },
-    {
       "id": "trk_20261202_2036_107",
       "bandId": "band_clockwork_asylum",
       "bandName": "CLOCKWORK ASYLUM",
@@ -309,7 +281,7 @@
       "banter": [
         {
           "who": "Mike Patton Archetype",
-          "text": "No fake poetry on 'EMPTY DRIVEWAY'\u00e2\u0080\u0094just a real story everybody's lived through."
+          "text": "No fake poetry on 'EMPTY DRIVEWAY'âjust a real story everybody's lived through."
         },
         {
           "who": "Keith Moon Archetype",
