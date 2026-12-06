@@ -1,6 +1,34 @@
 {
-  "updatedAt": "2026-12-06T06:53:36.453736+00:00",
+  "updatedAt": "2026-12-06T20:13:25.748440+00:00",
   "tracks": [
+    {
+      "id": "trk_20261206_2013_393",
+      "bandId": "band_zion_static",
+      "bandName": "ZION STATIC (REGGAE)",
+      "genre": "Roots & Dub Reggae",
+      "title": "SUNRISE ON THE HILL",
+      "bpm": 76,
+      "key": "D Minor",
+      "sonicDirection": "militant steppers reggae riddim with hypnotic driving bassline and brass horn stabs",
+      "styleTags": "authentic Jamaican roots reggae, soulful warm male reggae lead vocals with organic harmony backing, crisp clean offbeat skank electric guitar, deep round warm sub-bass, classic one-drop kick and cross-stick rimshot, analog Kingston spring reverb, militant steppers reggae riddim with hypnotic driving bassline and brass horn stabs, 76 bpm, D Minor",
+      "lyrics": "[Intro - militant steppers drum beat and crisp skank guitar]\n\n[Verse 1 - soulful roots lead]\nDarkest hour always breaks into gold\nTruth is the story that never grows old\nLift up your brother when the road gets steep\nPromises made are the promises we keep\n\n[Chorus - call and response roots harmonies]\nOh, sunrise coming over the hill\nCannot break a righteous will\nSing it together, let the spirit rise\nNo more clouds across our eyes\n\n[Instrumental Break - dub tape echo and horn stabs]\n\n[Chorus]\nOh, sunrise coming over the hill\nCannot break a righteous will\n\n[Outro - fading sub-bass]",
+      "banter": [
+        {
+          "who": "Bob Marley Archetype",
+          "text": "Stripped away the filler on 'SUNRISE ON THE HILL'\u2014every line has to mean something."
+        },
+        {
+          "who": "Carlton Barrett Archetype",
+          "text": "New groove direction today: militant steppers reggae riddim with hypnotic driving bassline and brass horn stabs."
+        }
+      ],
+      "producerNote": "",
+      "audioUrl": "tracks/20261206_2013_zion_static_sunrise_on_the_hill.mp3",
+      "createdAt": "2026-12-06T20:13:25.748440+00:00",
+      "seed": 60965746,
+      "durationSec": 75,
+      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
+    },
     {
       "id": "trk_20261206_0653_957",
       "bandId": "band_clockwork_asylum",
