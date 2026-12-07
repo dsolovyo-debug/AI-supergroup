@@ -70,7 +70,7 @@
     <!-- COLLAPSIBLE TOOLS DRAWER (HIDDEN BY DEFAULT) -->
     <div id="toolsDrawer" class="hidden border-t border-white/[0.08] bg-[#12131a] px-3 py-2.5">
       <div class="max-w-6xl mx-auto flex flex-wrap items-center gap-2">
-        <button id="auditionRoomBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold border border-zinc-700">Cast (24)</button>
+        <button id="auditionRoomBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs font-bold border border-zinc-700">Cast (28)</button>
         <button id="pressKitBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-purple-200 text-xs font-bold border border-purple-500/40">Single Art</button>
         <button id="exportMidiBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-emerald-300 text-xs font-bold border border-zinc-700">MIDI</button>
         <button id="saveSessionBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-xs font-semibold border border-zinc-700">Save JSON</button>
@@ -224,6 +224,7 @@
             <option value="clockwork_asylum">CLOCKWORK ASYLUM (Avant-Funk)</option>
             <option value="zion_static">ZION STATIC (Roots / Dub Reggae)</option>
             <option value="mudhollow">MUDHOLLOW (90s Seattle Grunge)</option>
+            <option value="terrapin_drift">TERRAPIN DRIFT (Jerry Garcia Jam Rock)</option>
             <option value="auto">Auto-Rotate Next Band</option>
           </select>
         </div>
@@ -252,6 +253,7 @@
         <select id="newBandPresetSelect" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-xs text-white">
           <option value="random">Random 4 Legends</option>
           <option value="grunge">90s Seattle Grunge (Cornell / Cantrell / Novoselic / Grohl)</option>
+          <option value="jam">Psychedelic Jam Rock (Weir / Garcia / Lesh / Kreutzmann)</option>
           <option value="sludge">Grunge / Funk-Metal (Layne / Zakk / Les / Bonham)</option>
           <option value="reggae">Roots / Dub Reggae (Marley / Tosh / Family Man / Carlton)</option>
           <option value="avant">Avant-Funk (Patton / Morello / Flea / Moon)</option>
@@ -270,7 +272,7 @@
   <div id="auditionModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="bg-[#15161d] border border-zinc-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="p-3.5 border-b border-white/[0.08] flex items-center justify-between">
-        <h3 class="text-sm font-black uppercase text-white">Cast of the Ages (24 Legends)</h3>
+        <h3 class="text-sm font-black uppercase text-white">Cast of the Ages (28 Legends)</h3>
         <button id="closeAuditionBtn" type="button" class="w-7 h-7 rounded-lg bg-zinc-800 text-zinc-300 font-bold text-sm">&times;</button>
       </div>
       <div class="px-3.5 py-2 border-b border-white/[0.08] flex flex-wrap gap-1.5 bg-[#121319]">
@@ -354,11 +356,11 @@
       <div class="p-4 space-y-2.5 text-xs">
         <div class="flex items-center justify-between bg-zinc-900/90 border border-white/[0.08] rounded-lg px-3 py-2">
           <span class="text-zinc-400 font-semibold">Version</span>
-          <span class="font-mono font-black text-amber-400">v15</span>
+          <span class="font-mono font-black text-amber-400">v16.1</span>
         </div>
         <div class="flex items-center justify-between bg-zinc-900/90 border border-white/[0.08] rounded-lg px-3 py-2">
           <span class="text-zinc-400 font-semibold">Built</span>
-          <span class="font-mono font-bold text-zinc-200">2026-12-03 17:05 ET</span>
+          <span class="font-mono font-bold text-zinc-200">2026-12-07 03:35 ET</span>
         </div>
         <div class="flex items-center justify-between bg-zinc-900/90 border border-white/[0.08] rounded-lg px-3 py-2">
           <span class="text-zinc-400 font-semibold">This Device Token</span>
@@ -394,7 +396,8 @@
         { id: "cliff", name: "Cliff Burton", moniker: "Thrash-Classical", modelLabel: "OpenAI", flaw: "Re-harmonizes riffs unasked", tone: "fuzz", pattern: [1,0,1,1,0,1,0,1,1,0,1,0,1,1,0,1], notes: [0,0,2,3,0,7,0,6,5,0,3,0,2,0,0,-1] },
         { id: "waters", name: "Roger Waters", moniker: "Concept Tyrant", modelLabel: "Claude", flaw: "Wants a 45-min rock opera", tone: "deep", pattern: [1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,1], notes: [0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,5] },
         { id: "familyman", name: "Family Man Barrett", moniker: "Dub Sub-Bass", modelLabel: "Gemini", flaw: "Turns off distortion pedals", tone: "sub", pattern: [1,0,0,1,0,0,1,0,0,0,1,0,1,0,0,0], notes: [0,0,0,3,0,0,5,0,0,0,7,0,5,0,0,0] },
-        { id: "novoselic", name: "Krist Novoselic", moniker: "Seattle Fuzz", modelLabel: "Claude", flaw: "Locks verses into hypnotic punk-grunge sway", tone: "fuzz", pattern: [1,0,1,0,1,0,0,1,1,0,1,0,0,1,0,1], notes: [0,0,3,0,5,0,0,3,0,0,3,0,0,5,0,7] }
+        { id: "novoselic", name: "Krist Novoselic", moniker: "Seattle Fuzz", modelLabel: "Claude", flaw: "Locks verses into hypnotic punk-grunge sway", tone: "fuzz", pattern: [1,0,1,0,1,0,0,1,1,0,1,0,0,1,0,1], notes: [0,0,3,0,5,0,0,3,0,0,3,0,0,5,0,7] },
+        { id: "lesh", name: "Phil Lesh", moniker: "Cosmic Counterpoint", modelLabel: "Gemini", flaw: "Drops thunderous melodic bombs in unexpected bars", tone: "deep", pattern: [1,0,0,1,0,1,0,1,0,1,0,0,1,0,1,0], notes: [0,0,0,7,0,5,0,10,0,7,0,0,5,0,4,0] }
       ],
       drums: [
         { id: "bonham", name: "John Bonham", moniker: "Cavernous Hammer", modelLabel: "Claude", flaw: "Hates rushed tempos", pattern: [1,0,3,4,2,0,3,1,1,4,3,0,2,0,1,3], notes: Array(16).fill(0) },
@@ -402,7 +405,8 @@
         { id: "peart", name: "Neil Peart", moniker: "Prog Clockmaker", modelLabel: "OpenAI", flaw: "Demands 13/8 bridges", pattern: [1,3,0,1,2,3,1,0,1,3,2,1,0,2,4,3], notes: Array(16).fill(0) },
         { id: "lombardo", name: "Dave Lombardo", moniker: "Double-Kick", modelLabel: "Grok", flaw: "Pushes BPM +20", pattern: [4,1,4,1,2,4,1,4,4,1,4,1,2,4,2,4], notes: Array(16).fill(0) },
         { id: "carlton", name: "Carlton Barrett", moniker: "One-Drop", modelLabel: "Claude", flaw: "Stops above 82 BPM", pattern: [3,0,3,0,3,0,3,3,5,0,3,0,3,0,3,3], notes: Array(16).fill(0) },
-        { id: "grohl", name: "Dave Grohl", moniker: "Garage Thunder", modelLabel: "Grok", flaw: "Hits the snare like it owes him money", pattern: [1,0,3,0,2,0,3,1,1,0,3,1,2,0,4,3], notes: Array(16).fill(0) }
+        { id: "grohl", name: "Dave Grohl", moniker: "Garage Thunder", modelLabel: "Grok", flaw: "Hits the snare like it owes him money", pattern: [1,0,3,0,2,0,3,1,1,0,3,1,2,0,4,3], notes: Array(16).fill(0) },
+        { id: "kreutzmann", name: "Bill Kreutzmann", moniker: "Liquid Swing", modelLabel: "Claude", flaw: "Turns every 4-minute tune into a 14-minute space jam", pattern: [1,0,3,0,2,0,3,3,1,0,3,1,2,0,3,4], notes: Array(16).fill(0) }
       ],
       guitar: [
         { id: "zakk", name: "Zakk Wylde", moniker: "Riff Berserker", modelLabel: "Grok", flaw: "Gain at 11, pinch harmonics", pattern: [1,0,1,0,0,0,1,1,1,0,0,1,0,1,0,1], notes: [0,0,0,0,0,0,3,5,0,0,0,6,0,5,0,3] },
@@ -410,14 +414,16 @@
         { id: "evh", name: "Eddie Van Halen", moniker: "Shred Alchemist", modelLabel: "Gemini", flaw: "Rewires amps at 3 AM", pattern: [1,0,1,1,0,1,1,0,1,1,0,1,1,0,1,1], notes: [0,0,7,12,0,10,7,0,5,7,0,12,10,0,7,12] },
         { id: "gilmour", name: "David Gilmour", moniker: "Space Bender", modelLabel: "OpenAI", flaw: "Refuses to play fast", pattern: [1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0], notes: [0,0,0,0,0,0,3,0,0,0,0,0,7,0,0,0] },
         { id: "tosh", name: "Peter Tosh", moniker: "Offbeat Skank", modelLabel: "Grok", flaw: "Demands clean dub tone", tone: "skank", pattern: [0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0], notes: Array(16).fill(0) },
-        { id: "cantrell", name: "Jerry Cantrell", moniker: "Drop-D Architect", modelLabel: "OpenAI", flaw: "Stacks dark minor harmonies on every riff", pattern: [1,0,0,1,0,1,0,0,1,0,1,0,0,1,1,0], notes: [0,0,0,3,0,5,0,0,0,0,3,0,0,6,5,0] }
+        { id: "cantrell", name: "Jerry Cantrell", moniker: "Drop-D Architect", modelLabel: "OpenAI", flaw: "Stacks dark minor harmonies on every riff", pattern: [1,0,0,1,0,1,0,0,1,0,1,0,0,1,1,0], notes: [0,0,0,3,0,5,0,0,0,0,3,0,0,6,5,0] },
+        { id: "garcia", name: "Jerry Garcia", moniker: "Envelope Wizard", modelLabel: "OpenAI", flaw: "Follows a single bright melody into another dimension", pattern: [1,0,1,1,0,1,0,1,1,0,1,0,1,1,0,1], notes: [0,0,4,7,0,10,0,7,9,0,7,0,4,2,0,0] }
       ],
       vocals: [
         { id: "layne", name: "Layne Staley", moniker: "Haunted Siren", modelLabel: "OpenAI", flaw: "Broods until it's heavy", pattern: [1,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0], notes: [12,0,0,0,15,0,0,0,0,0,14,0,13,0,0,0] },
         { id: "patton", name: "Mike Patton", moniker: "Six-Octave Chaos", modelLabel: "Gemini", flaw: "Opera screams mid-chorus", pattern: [1,0,1,0,0,1,0,1,1,0,0,1,0,1,1,0], notes: [12,0,18,0,0,10,0,19,12,0,0,15,0,14,19,0] },
         { id: "cornell", name: "Chris Cornell", moniker: "Thunder Voice", modelLabel: "Claude", flaw: "Rewrites chorus in 5/4", pattern: [1,0,0,1,0,0,1,0,1,0,0,0,0,1,0,0], notes: [12,0,0,15,0,0,17,0,19,0,0,0,0,15,0,0] },
         { id: "ozzy", name: "Ozzy Osbourne", moniker: "Doom Hooks", modelLabel: "Grok", flaw: "Forgets lyrics mid-take", pattern: [1,0,1,0,0,0,1,0,1,0,0,0,1,0,1,0], notes: [12,0,12,0,0,0,15,0,12,0,0,0,10,0,12,0] },
-        { id: "marley", name: "Bob Marley", moniker: "Roots Rebel", modelLabel: "OpenAI", flaw: "Rejects cynical lyrics", pattern: [0,0,1,0,0,1,0,0,1,0,0,0,0,1,0,0], notes: [0,0,12,0,0,14,0,0,15,0,0,0,0,12,0,0] }
+        { id: "marley", name: "Bob Marley", moniker: "Roots Rebel", modelLabel: "OpenAI", flaw: "Rejects cynical lyrics", pattern: [0,0,1,0,0,1,0,0,1,0,0,0,0,1,0,0], notes: [0,0,12,0,0,14,0,0,15,0,0,0,0,12,0,0] },
+        { id: "weir", name: "Bob Weir", moniker: "Cosmic Troubadour", modelLabel: "Claude", flaw: "Rewrites the bridge mid-show on a whim", pattern: [1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,0], notes: [12,0,0,14,0,0,16,0,0,14,0,0,12,0,0,0] }
       ]
     };
 
@@ -444,6 +450,7 @@
       else if (preset === "thrash") { picks = { vocals: "ozzy", guitar: "evh", bass: "cliff", drums: "lombardo" }; bpm = 132; key = "F#m"; }
       else if (preset === "prog") { picks = { vocals: "cornell", guitar: "gilmour", bass: "waters", drums: "peart" }; bpm = 84; key = "C#m"; }
       else if (preset === "grunge") { picks = { vocals: "cornell", guitar: "cantrell", bass: "novoselic", drums: "grohl" }; bpm = 88; key = "Dm"; }
+      else if (preset === "jam") { picks = { vocals: "weir", guitar: "garcia", bass: "lesh", drums: "kreutzmann" }; bpm = 104; key = "Am"; styleBias = "jam"; }
       else if (preset === "random") {
         const rp = s => AUDITION_POOLS[s][Math.floor(Math.random() * AUDITION_POOLS[s].length)].id;
         picks = { vocals: rp("vocals"), guitar: rp("guitar"), bass: rp("bass"), drums: rp("drums") };
@@ -507,6 +514,10 @@
               app.bands.push(createBand({ id: "band_mudhollow", shortId: "mudhollow", name: "MUDHOLLOW (GRUNGE)", preset: "grunge" }));
               persist();
             }
+            if (!app.bands.some(b => b.id === "band_terrapin_drift" || b.shortId === "terrapin_drift")) {
+              app.bands.push(createBand({ id: "band_terrapin_drift", shortId: "terrapin_drift", name: "TERRAPIN DRIFT", preset: "jam" }));
+              persist();
+            }
             app.activeBandId = p.activeBandId || app.bands[0].id;
             return;
           }
@@ -516,7 +527,8 @@
         createBand({ id: "band_iron_marrow", shortId: "iron_marrow", name: "IRON MARROW", preset: "sludge" }),
         createBand({ id: "band_clockwork_asylum", shortId: "clockwork_asylum", name: "CLOCKWORK ASYLUM", preset: "avant" }),
         createBand({ id: "band_zion_static", shortId: "zion_static", name: "ZION STATIC (REGGAE)", preset: "reggae" }),
-        createBand({ id: "band_mudhollow", shortId: "mudhollow", name: "MUDHOLLOW (GRUNGE)", preset: "grunge" })
+        createBand({ id: "band_mudhollow", shortId: "mudhollow", name: "MUDHOLLOW (GRUNGE)", preset: "grunge" }),
+        createBand({ id: "band_terrapin_drift", shortId: "terrapin_drift", name: "TERRAPIN DRIFT", preset: "jam" })
       ];
       app.activeBandId = app.bands[0].id;
       persist();
@@ -715,7 +727,7 @@
 
     async function triggerEvolutionJam() {
       const band = getBand();
-      const targetShort = ["iron_marrow", "clockwork_asylum", "zion_static", "mudhollow"].includes(band.shortId) ? band.shortId : "auto";
+      const targetShort = ["iron_marrow", "clockwork_asylum", "zion_static", "mudhollow", "terrapin_drift"].includes(band.shortId) ? band.shortId : "auto";
       const note = "JAM SESSION: Read your band journal, break out of your comfort zone, and invent a bold, innovative new groove and meaningful song you haven't tried yet.";
       if (!app.ghToken) {
         document.getElementById("cutBandSelect").value = targetShort;
@@ -931,6 +943,7 @@
     }
 
     function getBandGenreProfile(band) {
+      if (band.shortId === "terrapin_drift" || band.styleBias === "jam") return "jam";
       if (band.shortId === "zion_static" || band.styleBias === "reggae") return "reggae";
       if (band.shortId === "mudhollow" || /grunge/i.test(band.bandName)) return "grunge";
       if (band.shortId === "clockwork_asylum") return "avant";
@@ -942,7 +955,8 @@
       sludge: [ [0, 3, 5, 1], [0, 0, 6, 5], [0, 3, 7, 5] ],
       grunge: [ [0, 8, 5, 3], [0, 5, 10, 8], [0, 3, 8, 7] ],
       avant:  [ [0, 1, 5, 6], [0, 7, 1, 10], [0, 6, 3, 1] ],
-      reggae: [ [0, 0, 5, 7], [0, 10, 5, 7], [0, 3, 5, 10] ]
+      reggae: [ [0, 0, 5, 7], [0, 10, 5, 7], [0, 3, 5, 10] ],
+      jam:    [ [0, 10, 5, 0], [0, 5, 10, 5], [0, 2, 5, 10] ]
     };
 
     function playRealDrum(dv, t, vol, genre, loud) {
@@ -997,7 +1011,13 @@
 
     function playRealBass(freqHz, t, vol, genre, stepLen) {
       const o = audioCtx.createOscillator(), f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
-      if (genre === "reggae") {
+      if (genre === "jam") {
+        // Claude v16.1: round, melodic Lesh-style bass for the jam band
+        o.type = "triangle";
+        f.type = "lowpass"; f.frequency.value = 520;
+        g.gain.setValueAtTime(vol * 0.55, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + stepLen * 1.9);
+      } else if (genre === "reggae") {
         o.type = "sine";
         f.type = "lowpass"; f.frequency.value = 260;
         g.gain.setValueAtTime(vol * 0.65, t);
@@ -1032,11 +1052,20 @@
 
     function playRealGuitar(rootHz, t, vol, genre, loud, stepLen) {
       // Power chord (root + 5th + octave) or Reggae triad skank
-      const intervals = genre === "reggae" ? [0, 3, 7] : (genre === "grunge" && !loud ? [0, 7] : [0, 7, 12]);
+      const intervals = genre === "jam" ? [0, 4, 7, 10] : (genre === "reggae" ? [0, 3, 7] : (genre === "grunge" && !loud ? [0, 7] : [0, 7, 12]));
       const sumGain = audioCtx.createGain();
       const cab = audioCtx.createBiquadFilter();
 
-      if (genre === "reggae") {
+      if (genre === "jam") {
+        // Claude v16.1: Mutron-style envelope-filter sweep for the jam band (Gemini v16 idea, moved into the guitar voice)
+        cab.type = "bandpass"; cab.Q.value = 3.0;
+        cab.frequency.setValueAtTime(680, t);
+        cab.frequency.exponentialRampToValueAtTime(2600, t + 0.09);
+        cab.frequency.exponentialRampToValueAtTime(920, t + 0.24);
+        sumGain.gain.setValueAtTime(vol * 0.23, t);
+        sumGain.gain.exponentialRampToValueAtTime(0.001, t + stepLen * 2.4);
+        sumGain.connect(cab); cab.connect(masterComp); cab.connect(dubDelay);
+      } else if (genre === "reggae") {
         // Crisp offbeat reggae skank chop -> dub tape delay
         cab.type = "bandpass"; cab.frequency.value = 1400; cab.Q.value = 1.2;
         sumGain.gain.setValueAtTime(vol * 0.24, t);
@@ -1115,7 +1144,7 @@
       // Update live Jam dynamic badge
       const badge = document.getElementById("jamDynamicBadge");
       if (badge) {
-        const mood = genre === "grunge" ? (loud ? "LOUD CHORUS" : "QUIET VERSE") : (genre === "reggae" ? "ONE-DROP DUB" : (genre === "avant" ? "FUNK BREAK" : "SLUDGE GROOVE"));
+        const mood = genre === "jam" ? "COSMIC MIXOLYDIAN JAM" : (genre === "grunge" ? (loud ? "LOUD CHORUS" : "QUIET VERSE") : (genre === "reggae" ? "ONE-DROP DUB" : (genre === "avant" ? "FUNK BREAK" : "SLUDGE GROOVE")));
         badge.textContent = `BAR ${jamBar + 1}/4 · ${mood}`;
       }
 
@@ -1237,6 +1266,7 @@
         if (b.shortId === "mudhollow") return { genre: "90s Seattle Grunge", group: "Grunge & Heavy Rock", dot: "bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.7)]", grad: "from-sky-500/30 to-slate-700/20 border-sky-400/40 text-sky-300", mono: "MH" };
         if (b.shortId === "clockwork_asylum") return { genre: "Avant-Garde Funk-Metal", group: "Avant-Garde & Funk-Metal", dot: "bg-fuchsia-400 shadow-[0_0_8px_rgba(232,121,249,0.7)]", grad: "from-fuchsia-500/30 to-purple-800/20 border-fuchsia-400/40 text-fuchsia-300", mono: "CA" };
         if (b.shortId === "zion_static") return { genre: "Roots & Dub Reggae", group: "Roots & Dub Reggae", dot: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]", grad: "from-emerald-500/30 to-yellow-700/20 border-emerald-400/40 text-emerald-300", mono: "ZS" };
+        if (b.shortId === "terrapin_drift") return { genre: "Psychedelic Jam Rock & Americana", group: "Psychedelic & Jam Rock", dot: "bg-teal-400 shadow-[0_0_8px_rgba(45,212,191,0.75)]", grad: "from-teal-500/30 via-amber-500/20 to-indigo-700/25 border-teal-400/45 text-teal-200", mono: "TD" };
         const clean = (b.bandName || "NB").trim();
         return { genre: `${b.bpm} BPM · ${b.musicalKey}`, group: "Custom Bands", dot: "bg-cyan-400", grad: "from-cyan-500/30 to-blue-800/20 border-cyan-400/40 text-cyan-300", mono: clean.slice(0, 2).toUpperCase() };
       };
@@ -1254,6 +1284,7 @@
         { label: "Grunge & Heavy Rock", accent: "text-amber-400/90" },
         { label: "Avant-Garde & Funk-Metal", accent: "text-fuchsia-400/90" },
         { label: "Roots & Dub Reggae", accent: "text-emerald-400/90" },
+        { label: "Psychedelic & Jam Rock", accent: "text-teal-300/90" },
         { label: "Custom Bands", accent: "text-cyan-400/90" }
       ];
       groupOrder.forEach(grp => {
@@ -1331,7 +1362,15 @@
       const genre = getBandGenreProfile(b);
       jamProgIdx = (jamProgIdx + 1) % 3;
 
-      if (genre === "reggae") {
+      if (genre === "jam") {
+        // Claude v16.1: loose Mixolydian jam groove (Gemini v16 pattern, moved into the groove generator)
+        s.drums.pattern  = [1,0,3,0, 2,0,3,3, 1,0,3,1, 2,0,3,4];
+        s.guitar.pattern = [1,0,1,1, 0,1,0,1, 1,0,1,0, 1,1,0,1];
+        s.bass.pattern   = [1,0,0,1, 0,1,0,1, 0,1,0,0, 1,0,1,0];
+        const jScale = [0, 2, 4, 5, 7, 9, 10, 12];
+        s.guitar.notes   = s.guitar.pattern.map((v, i) => i === 0 ? 0 : (v ? jScale[Math.floor(Math.random()*jScale.length)] : 0));
+        s.bass.notes     = s.bass.pattern.map((v, i) => i === 0 ? 0 : (v ? [0,4,5,7,9,10][Math.floor(Math.random()*6)] : 0));
+      } else if (genre === "reggae") {
         // Authentic Jamaican One-Drop (kick+rim on 8, offbeat skank chops on 2, 6, 10, 14)
         s.drums.pattern  = [3,0,3,0, 3,0,3,0, 5,0,3,0, 3,0,3,3];
         s.guitar.pattern = [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0];
@@ -1440,7 +1479,7 @@
       document.getElementById("cutNewSongBtn").addEventListener("click", () => {
         const b = getBand();
         const sel = document.getElementById("cutBandSelect");
-        if (["iron_marrow", "clockwork_asylum", "zion_static", "mudhollow"].includes(b.shortId)) sel.value = b.shortId;
+        if (["iron_marrow", "clockwork_asylum", "zion_static", "mudhollow", "terrapin_drift"].includes(b.shortId)) sel.value = b.shortId;
         document.getElementById("cutSongStatus").textContent = "";
         document.getElementById("cutSongModal").classList.remove("hidden");
         document.getElementById("cutSongModal").classList.add("flex");

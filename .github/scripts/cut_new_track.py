@@ -32,11 +32,13 @@ JOURNAL_PATH = REPO_ROOT / "band_journal.json"
 MAX_TRACKS = 30
 
 FREE_MODEL_CHAIN = [
+    # Claude 2026-12-07: checked against https://openrouter.ai/api/v1/models; the ids Gemini's v14 added
+    # (llama-3.3-70b, gemma-3-27b, mistral-small-3.1, qwen3-next :free) and baidu/ernie-5.5-flash-preview:free
+    # are not listed there any more, so they would only waste retries.
     "openrouter/free",
     "google/gemma-4-31b-it:free",
     "nvidia/nemotron-3-ultra-550b-a55b:free",
     "google/gemma-4-26b-a4b-it:free",
-    "baidu/ernie-5.5-flash-preview:free",
 ]
 
 BANDS = [
@@ -150,7 +152,36 @@ BANDS = [
             {"slot": "Drums", "archetype": "Dave Grohl Archetype"},
         ],
     },
+    {
+        "id": "band_terrapin_drift",
+        "short_id": "terrapin_drift",
+        "name": "TERRAPIN DRIFT",
+        "genre": "Psychedelic Jam Rock & Cosmic Americana",
+        "style_tags_base": "1977 Grateful Dead and Jerry Garcia Band style psychedelic jam rock, cosmic Americana, warm weathered soulful male vocals with rich three-part folk-rock harmonies, sparkling clean-to-overdriven melodic electric guitar with Mutron envelope-filter jam runs, wandering melodic contrapuntal bass, loose swinging jazz-rock live drums, warm vintage analog board mix",
+        "sonic_directions": [
+            "breezy sunlit Mixolydian road-trip groove with sparkling clean guitar interplay and soaring jam solo",
+            "funky 1977 Mutron envelope-filter disco-dead jam with dancing basslines and joyous sing-along chorus",
+            "warm late-night Americana campfire ballad with weeping pedal-steel style guitar bends and tender storytelling",
+            "rolling country-rock train-beat shuffle with bright acoustic-electric rhythm and celebratory vocal harmonies",
+            "hypnotic space-folk psychedelic jam that drifts from gentle verse into an ecstatic triumphant guitar peak",
+        ],
+        "lyric_craft": (
+            "Channel Robert Hunter and Jerry Garcia (Grateful Dead): timeless American folk-myth storytelling, "
+            "rivers, freight trains, card games, mountain passes, desert stars, gentle wisdom, and warm human humor. "
+            "Write effortless, singable folk-rock meter where every line flows naturally off the tongue like an old "
+            "favorite song you already know the words to."
+        ),
+        "bpm_range": (82, 118),
+        "keys": ["A Mixolydian", "G Major", "E Mixolydian", "D Major"],
+        "members": [
+            {"slot": "Lead Vocals", "archetype": "Bob Weir Archetype"},
+            {"slot": "Lead Guitar", "archetype": "Jerry Garcia Archetype"},
+            {"slot": "Bass", "archetype": "Phil Lesh Archetype"},
+            {"slot": "Drums", "archetype": "Bill Kreutzmann Archetype"},
+        ],
+    },
 ]
+
 
 
 BANNED_CLICHES = (
@@ -194,7 +225,7 @@ def call_openrouter_free(prompt: str, system: str, api_key: str) -> str:
                 json={
                     "model": m,
                     "temperature": 0.95,
-                    "max_tokens": 900,
+                    "max_tokens": 2400,
                     "messages": [
                         {"role": "system", "content": system},
                         {"role": "user", "content": prompt},
@@ -215,6 +246,22 @@ def call_openrouter_free(prompt: str, system: str, api_key: str) -> str:
     return ""
 
 
+STORY_SEEDS = [
+    "leaving a small town before dawn with nothing but a half-tank of gas and a clear head",
+    "running into an old friend years later and realizing you both grew into different people",
+    "a long rainy night shift where the quiet hum of the city feels oddly peaceful",
+    "a card game in a backroom diner where everybody is bluffing about more than their hand",
+    "driving across a mountain pass as the weather breaks into golden afternoon light",
+    "forgiving someone who never apologized, just so you can finally sleep easy",
+    "the last summer weekend before everything in the neighborhood changed forever",
+    "finding an old handwritten letter tucked inside a secondhand guitar case",
+    "watching a storm roll across the harbor from a creaky wooden pier",
+    "dancing through hard times with stubborn joy and zero regrets",
+    "waking up in a borrowed coat on a train headed somewhere you've never been",
+    "a quiet Sunday morning where the music on the radio says everything you couldn't",
+]
+
+
 def write_song_session(
     band: dict[str, Any],
     catalog: dict[str, Any],
@@ -222,185 +269,93 @@ def write_song_session(
     producer_note: str,
 ) -> dict[str, Any]:
     api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("OPENROUTER_API_KEY secret is empty. Refusing to generate canned duplicate tracks.")
+
     band_entries = journal.get("bands", {}).get(band["id"], [])
-    prev_titles = [t.get("title", "") for t in catalog.get("tracks", []) if t.get("bandId") == band["id"]][:10]
+    all_existing_titles = {
+        (t.get("title") or "").strip().upper()
+        for t in catalog.get("tracks", [])
+        if t.get("title")
+    }
+    band_tracks_count = sum(1 for t in catalog.get("tracks", []) if t.get("bandId") == band["id"])
     last_directions = [e.get("sonicDirection", "") for e in band_entries[:3]]
 
-    # Pick a fresh sonic direction the band has NOT used recently
     fresh_dirs = [d for d in band["sonic_directions"] if d not in last_directions] or band["sonic_directions"]
     chosen_direction = random.choice(fresh_dirs)
+    story_seed = random.choice(STORY_SEEDS)
     bpm = random.randint(*band["bpm_range"])
     key = random.choice(band["keys"])
-    session_num = len(band_entries) + 1
+    session_num = max(len(band_entries), band_tracks_count) + 1
 
     journal_summary = "\n".join(
         f"- Session #{e.get('session')}: '{e.get('title')}' ({e.get('sonicDirection')}) -> Next goal: {e.get('nextGoal')}"
         for e in band_entries[:4]
-    ) or "First recorded studio session — establish an unforgettable debut sound."
+    ) or "Fresh studio session — craft a cohesive, natural, unforgettable track."
 
-    if not api_key:
-        print("[OpenRouter] WARNING: OPENROUTER_API_KEY secret is empty! Add it in GitHub Secrets for live AI lyrics.", file=sys.stderr, flush=True)
-    else:
-        # PASS 1: Band Evolution + Master-Craft Songwriting
-        draft_system = (
-            f"You are the creative songwriting room for '{band['name']}' ({band['genre']}).\n"
-            f"LYRIC CRAFT MANDATE: {band['lyric_craft']}\n"
-            "STRICT QUALITY RULES:\n"
-            "1. Write lyrics that genuinely deserve to be sung out loud—deep, memorable, rhythmic, and emotionally true.\n"
-            f"2. STRICTLY BANNED WORDS/CLICHÉS: {BANNED_CLICHES}.\n"
-            "3. Keep lines concise and musical (4 to 9 syllables per line) with strong rhythm and a haunting or uplifting Chorus refrain that repeats cleanly.\n"
-            "4. Also write a candid 2-sentence Band Journal Note reflecting on what you pushed forward in this session and what new sonic territory you want to explore next.\n"
-            "Return ONLY valid JSON:\n"
-            '{"title":"SHORT ICONIC TITLE","bpm":84,"key":"A Minor",'
-            '"styleTags":"detailed ACE-Step musical & vocal production tags",'
-            '"lyrics":"Full lyrics with [Intro], [Verse 1], [Chorus], [Instrumental Break], [Verse 2], [Chorus], [Outro]",'
-            '"journalReflection":"What the band experimented with today and what worked",'
-            '"nextGoal":"Specific new musical idea/direction for the next session",'
-            '"banter":[{"who":"Member","text":"1 punchy in-character sentence"}]}'
-        )
-        draft_user = (
-            f"Session #{session_num} Sonic Direction: {chosen_direction}.\n"
-            f"Target ~{bpm} BPM in {key}. Never repeat previous titles: {prev_titles or 'None'}.\n"
-            f"Band's Past Studio Journal:\n{journal_summary}\n"
-            f"Producer Dmitry Note: {producer_note or 'Push your sound forward—make something genuinely iconic, fresh, and deeply musical.'}"
-        )
-        raw_draft = call_openrouter_free(draft_user, draft_system, api_key)
+    system_prompt = (
+        f"You are the songwriter and producer for '{band['name']}' ({band['genre']}).\n"
+        f"VOICE & LYRIC CRAFT: {band['lyric_craft']}\n"
+        "SONGWRITING & VOCAL FLOW RULES (CRITICAL FOR REAL SINGING):\n"
+        "1. Natural human speech rhythm: write lines that actually feel effortless to sing (6 to 10 syllables per line, consistent cadence within each verse, clean end-rhymes or slant-rhymes).\n"
+        "2. Real narrative flow: Verse 1 sets a vivid scene -> Chorus delivers a simple, emotional, repeatable hook (4 lines) -> Verse 2 advances the story -> Bridge shifts perspective -> Final Chorus brings it home.\n"
+        "3. NO filler buzzwords, NO choppy word-salad, NO abstract nonsense. Every line must mean something.\n"
+        f"4. STRICTLY BANNED CLICHÉS: {BANNED_CLICHES}.\n"
+        "5. Output ONLY a valid raw JSON object (no markdown fences, no commentary) with exact keys:\n"
+        '{"title":"UNIQUE 2-4 WORD TITLE","bpm":92,"key":"A Minor",'
+        '"styleTags":"concise musical production tags",'
+        '"lyrics":"[Intro]\n...\n\n[Verse 1]\n...\n\n[Chorus]\n...\n\n[Verse 2]\n...\n\n[Chorus]\n...\n\n[Outro]",'
+        '"journalReflection":"2 sentences on what the band discovered musically today",'
+        '"nextGoal":"1 concrete sonic idea for the next session",'
+        '"banter":[{"who":"Member","text":"1 short in-character studio remark"}]}'
+    )
 
-        if raw_draft:
-            # PASS 2: Master Lyric Editor (cuts weak lines, elevates poetic punch & singability)
-            polish_system = (
-                "You are a Grammy-level lyric editor. Take this draft song JSON and elevate the lyrics from 'okay' to genuinely memorable.\n"
-                f"- Follow this exact lyrical standard: {band['lyric_craft']}\n"
-                f"- Delete any banned clichés ({BANNED_CLICHES}) or awkward word-garbage.\n"
-                "- Make the Chorus unforgettable, simple, and deeply singable.\n"
-                "- Return ONLY valid JSON preserving all keys."
-            )
-            raw_final = call_openrouter_free(f"Elevate these lyrics and return clean JSON:\n{raw_draft}", polish_system, api_key) or raw_draft
-            clean_final = re.sub(r"<think>[\s\S]*?</think>", "", raw_final).strip()
-            clean_draft = re.sub(r"<think>[\s\S]*?</think>", "", raw_draft).strip()
-            match = re.search(r"\{[\s\S]*\}", clean_final) or re.search(r"\{[\s\S]*\}", clean_draft)
-            if match:
-                try:
-                    parsed = json.loads(match.group(0), strict=False)
-                    if parsed.get("title") and parsed.get("lyrics"):
-                        parsed.setdefault("bpm", bpm)
-                        parsed.setdefault("key", key)
-                        parsed["sonicDirection"] = chosen_direction
-                        parsed["styleTags"] = f"{band['style_tags_base']}, {chosen_direction}, {parsed.get('styleTags', '')}".strip(", ")
-                        parsed.setdefault("journalReflection", f"Explored {chosen_direction} at {bpm} BPM.")
-                        parsed.setdefault("nextGoal", "Push into an even bolder rhythmic pocket next session.")
-                        parsed.setdefault("banter", [])
-                        return parsed
-                except Exception as exc:
-                    print(f"[SongSession] JSON parse error: {exc}", file=sys.stderr, flush=True)
+    forbidden_list = ", ".join(sorted(all_existing_titles)) or "None"
+    user_prompt = (
+        f"Session #{session_num} for {band['name']}.\n"
+        f"Musical direction: {chosen_direction}. Target ~{bpm} BPM in {key}.\n"
+        f"Storytelling spark (interpret organically in {band['name']}'s voice): {story_seed}.\n"
+        f"Producer note: {producer_note or 'Focus on melodic vocal flow, authentic groove, and lyrics with real heart.'}\n"
+        f"NEVER reuse or copy any of these existing titles: {forbidden_list}.\n"
+        f"Recent studio journal:\n{journal_summary}"
+    )
 
-    # Rotating high-craft fallback songs (only used if OPENROUTER_API_KEY is missing/down)
-    reggae_fallbacks = [
-        (
-            "RIVER DON'T HURRY",
-            "[Intro - deep one-drop rimshot and warm organ bubble]\n\n"
-            "[Verse 1 - warm soulful roots vocal]\n"
-            "Tell the anxious man to look at the stream\n"
-            "Never runs in panic, still reaches the sea\n"
-            "Every heavy burden has a time to fall\n"
-            "Stand in your truth and you will stand tall\n\n"
-            "[Chorus - rich roots vocal harmonies]\n"
-            "River don't hurry, still finds the ocean\n"
-            "Keep your heart steady in the commotion\n"
-            "One love burning, quiet and strong\n"
-            "Right where you stand is where you belong\n\n"
-            "[Instrumental Break - deep sub-bass drop and dub guitar skank]\n\n"
-            "[Verse 2]\n"
-            "Babylon shouting, selling you fear\n"
-            "Close your eyes a second, listen right here\n"
-            "Roots go deeper when the wind blows hard\n"
-            "Peace is a seed in your own backyard\n\n"
-            "[Chorus]\n"
-            "River don't hurry, still finds the ocean\n"
-            "Keep your heart steady in the commotion\n\n"
-            "[Outro - fading dub echo and spring reverb]",
-        ),
-        (
-            "SUNRISE ON THE HILL",
-            "[Intro - militant steppers drum beat and crisp skank guitar]\n\n"
-            "[Verse 1 - soulful roots lead]\n"
-            "Darkest hour always breaks into gold\n"
-            "Truth is the story that never grows old\n"
-            "Lift up your brother when the road gets steep\n"
-            "Promises made are the promises we keep\n\n"
-            "[Chorus - call and response roots harmonies]\n"
-            "Oh, sunrise coming over the hill\n"
-            "Cannot break a righteous will\n"
-            "Sing it together, let the spirit rise\n"
-            "No more clouds across our eyes\n\n"
-            "[Instrumental Break - dub tape echo and horn stabs]\n\n"
-            "[Chorus]\n"
-            "Oh, sunrise coming over the hill\n"
-            "Cannot break a righteous will\n\n"
-            "[Outro - fading sub-bass]",
-        ),
-    ]
-    rock_fallbacks = [
-        (
-            "WEIGHT OF THE WATER",
-            "[Intro - sparse brooding acoustic guitar into heavy Drop D distortion]\n\n"
-            "[Verse 1 - stark gritty male vocal]\n"
-            "Hold my breath until the room goes still\n"
-            "Swallow down a bitter pill\n"
-            "You talk like time is on our side\n"
-            "I got nothing left to hide\n\n"
-            "[Chorus - soaring dark minor harmonies]\n"
-            "Pull me under, pull me down\n"
-            "Heavy water, hollow sound\n"
-            "If I sink, just let me stay\n"
-            "Wash the rust right off my name\n\n"
-            "[Instrumental Break - thunderous Bonham drum fill and weeping guitar solo]\n\n"
-            "[Verse 2]\n"
-            "Same old mirror, different year\n"
-            "Funny how you disappear\n"
-            "Say my name and watch it break\n"
-            "Every promise was a fake\n\n"
-            "[Chorus]\n"
-            "Pull me under, pull me down\n"
-            "Heavy water, hollow sound\n\n"
-            "[Outro - slow feedback fade]",
-        ),
-        (
-            "TEETH IN THE DIRT",
-            "[Intro - elastic slap bass locking onto heavy swung kick drum]\n\n"
-            "[Verse 1 - raw gravelly rock vocal]\n"
-            "Smile real wide for the crooked crown\n"
-            "Watch them build it just to tear it down\n"
-            "Pay your rent in sweat and bone\n"
-            "Call a rented cage a home\n\n"
-            "[Chorus - explosive heavy harmonies]\n"
-            "Bite the dust and spit it back\n"
-            "Still standing on the rail track\n"
-            "No forgiveness, no retreat\n"
-            "Hear the thunder under my feet\n\n"
-            "[Instrumental Break - wild slap bass and screaming pinch harmonics]\n\n"
-            "[Chorus]\n"
-            "Bite the dust and spit it back\n"
-            "Still standing on the rail track\n\n"
-            "[Outro - slamming floor tom]",
-        ),
-    ]
-    pool = reggae_fallbacks if band["short_id"] == "zion_static" else rock_fallbacks
-    title, lyrics = pool[session_num % len(pool)]
-    return {
-        "title": title,
-        "bpm": bpm,
-        "key": key,
-        "sonicDirection": chosen_direction,
-        "styleTags": f"{band['style_tags_base']}, {chosen_direction}, {bpm} bpm, {key}",
-        "lyrics": lyrics,
-        "journalReflection": f"Session #{session_num}: leaned into {chosen_direction} at {bpm} BPM ({key}).",
-        "nextGoal": "Push into a contrasting tempo and vocal phrasing next session.",
-        "banter": [
-            {"who": band["members"][0]["archetype"], "text": f"Stripped away the filler on '{title}'—every line has to mean something."},
-            {"who": band["members"][3]["archetype"], "text": f"New groove direction today: {chosen_direction}."},
-        ],
-    }
+    for attempt in range(2):
+        raw = call_openrouter_free(user_prompt, system_prompt, api_key)
+        if not raw:
+            continue
+        cleaned = re.sub(r"<think>[\s\S]*?</think>", "", raw).strip()
+        cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", cleaned).strip()
+        match = re.search(r"\{[\s\S]*\}", cleaned)
+        if not match:
+            print(f"[SongSession] Attempt {attempt + 1}: No JSON object found in OpenRouter output.", file=sys.stderr, flush=True)
+            continue
+        try:
+            parsed = json.loads(match.group(0), strict=False)
+            title = (parsed.get("title") or "").strip().upper()
+            lyrics = (parsed.get("lyrics") or "").strip()
+            if not title or not lyrics:
+                continue
+            if title in all_existing_titles:
+                print(f"[SongSession] Duplicate title '{title}' rejected; retrying for a fresh song.", file=sys.stderr, flush=True)
+                user_prompt += f"\nIMPORTANT: Do NOT use the title '{title}' — invent a completely new song and title."
+                continue
+            parsed["title"] = title
+            parsed.setdefault("bpm", bpm)
+            parsed.setdefault("key", key)
+            parsed["sonicDirection"] = chosen_direction
+            parsed["styleTags"] = f"{band['style_tags_base']}, {chosen_direction}, {parsed.get('styleTags', '')}".strip(", ")
+            parsed.setdefault("journalReflection", f"Explored {chosen_direction} at {bpm} BPM.")
+            parsed.setdefault("nextGoal", "Push into fresh rhythmic and harmonic territory next session.")
+            parsed.setdefault("banter", [])
+            return parsed
+        except Exception as exc:
+            print(f"[SongSession] Attempt {attempt + 1} JSON parse error: {exc}", file=sys.stderr, flush=True)
+
+    raise RuntimeError(
+        "OpenRouter free models were temporarily rate-limited or returned invalid JSON. "
+        "Exiting cleanly instead of creating a duplicate fallback song."
+    )
 
 
 def extract_audio_path(result: Any) -> str | None:
@@ -435,7 +390,7 @@ def extract_audio_path(result: Any) -> str | None:
     return None
 
 
-def render_audio_via_acestep(style_tags: str, lyrics: str, duration_sec: int = 75, seed: int = -1) -> pathlib.Path | None:
+def render_audio_via_acestep(style_tags: str, lyrics: str, duration_sec: int = 60, seed: int = -1) -> pathlib.Path | None:
     hf_token = os.environ.get("HF_TOKEN", "").strip() or None
     try:
         print("[ACE-Step] Connecting to victor/ace-step-jam ...", flush=True)
@@ -483,11 +438,15 @@ def main() -> int:
     producer_note = os.environ.get("PRODUCER_NOTE", "").strip()
 
     print(f"[Studio] Starting evolving session for {band['name']} ...", flush=True)
-    session = write_song_session(band, catalog, journal, producer_note)
+    try:
+        session = write_song_session(band, catalog, journal, producer_note)
+    except RuntimeError as exc:
+        print(f"[Studio] No new track this run: {exc}", file=sys.stderr, flush=True)
+        return 1
     print(f"[Studio] Track written: {session['title']} | Direction: {session['sonicDirection']}", flush=True)
 
     seed = random.randint(10000, 99999999)
-    raw_audio = render_audio_via_acestep(session["styleTags"], session["lyrics"], duration_sec=75, seed=seed)
+    raw_audio = render_audio_via_acestep(session["styleTags"], session["lyrics"], duration_sec=60, seed=seed)
     if not raw_audio:
         print("[Studio] Free HF ZeroGPU Space was busy or rate-limited. Exiting cleanly.", file=sys.stderr, flush=True)
         return 1
@@ -513,7 +472,7 @@ def main() -> int:
         "audioUrl": f"tracks/{mp3_path.name}",
         "createdAt": now_iso,
         "seed": seed,
-        "durationSec": 75,
+        "durationSec": 60,
         "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5",
     }
 

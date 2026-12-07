@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       band_id:
-        description: "Band to record (auto, iron_marrow, clockwork_asylum, zion_static)"
+        description: "Band to record (auto, iron_marrow, clockwork_asylum, zion_static, terrapin_drift)"
         required: false
         default: "auto"
       producer_note:
