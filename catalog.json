@@ -1,6 +1,34 @@
 {
-  "updatedAt": "2026-12-06T23:05:24.843643+00:00",
+  "updatedAt": "2026-12-07T07:25:17.884709+00:00",
   "tracks": [
+    {
+      "id": "trk_20261207_0725_446",
+      "bandId": "band_mudhollow",
+      "bandName": "MUDHOLLOW (GRUNGE)",
+      "genre": "90s Seattle Grunge & Heavy Alternative",
+      "title": "TEETH IN THE DIRT",
+      "bpm": 81,
+      "key": "C# Minor",
+      "sonicDirection": "slow rain-soaked drop-D acoustic-to-electric dirge with haunting stacked minor vocal harmonies",
+      "styleTags": "authentic 1992 Seattle grunge rock, quiet-loud dynamic shifts, soaring gravelly Chris Cornell style male lead vocals with dark minor vocal harmonies, heavy drop-D fuzz distorted electric guitar riffs, melodic fuzzy punk-grunge bass, thunderous live garage rock drums, raw analog tape production, slow rain-soaked drop-D acoustic-to-electric dirge with haunting stacked minor vocal harmonies, 81 bpm, C# Minor",
+      "lyrics": "[Intro - elastic slap bass locking onto heavy swung kick drum]\n\n[Verse 1 - raw gravelly rock vocal]\nSmile real wide for the crooked crown\nWatch them build it just to tear it down\nPay your rent in sweat and bone\nCall a rented cage a home\n\n[Chorus - explosive heavy harmonies]\nBite the dust and spit it back\nStill standing on the rail track\nNo forgiveness, no retreat\nHear the thunder under my feet\n\n[Instrumental Break - wild slap bass and screaming pinch harmonics]\n\n[Chorus]\nBite the dust and spit it back\nStill standing on the rail track\n\n[Outro - slamming floor tom]",
+      "banter": [
+        {
+          "who": "Chris Cornell Archetype",
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
+        },
+        {
+          "who": "Dave Grohl Archetype",
+          "text": "New groove direction today: slow rain-soaked drop-D acoustic-to-electric dirge with haunting stacked minor vocal harmonies."
+        }
+      ],
+      "producerNote": "",
+      "audioUrl": "tracks/20261207_0725_mudhollow_teeth_in_the_dirt.mp3",
+      "createdAt": "2026-12-07T07:25:17.884709+00:00",
+      "seed": 60197061,
+      "durationSec": 75,
+      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
+    },
     {
       "id": "trk_20261206_2305_563",
       "bandId": "band_clockwork_asylum",
@@ -15,7 +43,7 @@
       "banter": [
         {
           "who": "Mike Patton Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
         },
         {
           "who": "Keith Moon Archetype",
@@ -43,7 +71,7 @@
       "banter": [
         {
           "who": "Bob Marley Archetype",
-          "text": "Stripped away the filler on 'SUNRISE ON THE HILL'—every line has to mean something."
+          "text": "Stripped away the filler on 'SUNRISE ON THE HILL'\u2014every line has to mean something."
         },
         {
           "who": "Carlton Barrett Archetype",
@@ -71,7 +99,7 @@
       "banter": [
         {
           "who": "Mike Patton Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
         },
         {
           "who": "Keith Moon Archetype",
@@ -99,7 +127,7 @@
       "banter": [
         {
           "who": "Layne Staley Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
         },
         {
           "who": "John Bonham Archetype",
@@ -127,7 +155,7 @@
       "banter": [
         {
           "who": "Chris Cornell Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
         },
         {
           "who": "Dave Grohl Archetype",
@@ -155,7 +183,7 @@
       "banter": [
         {
           "who": "Layne Staley Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
         },
         {
           "who": "John Bonham Archetype",
@@ -183,7 +211,7 @@
       "banter": [
         {
           "who": "Mike Patton Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
         },
         {
           "who": "Keith Moon Archetype",
@@ -211,7 +239,7 @@
       "banter": [
         {
           "who": "Chris Cornell Archetype",
-          "text": "Stripped away the filler on 'TEETH IN THE DIRT'—every line has to mean something."
+          "text": "Stripped away the filler on 'TEETH IN THE DIRT'\u2014every line has to mean something."
         },
         {
           "who": "Dave Grohl Archetype",
@@ -239,7 +267,7 @@
       "banter": [
         {
           "who": "Guitarist",
-          "text": "That final chord rang for forty seconds — engineer didn't cut it."
+          "text": "That final chord rang for forty seconds \u2014 engineer didn't cut it."
         }
       ],
       "producerNote": "",
@@ -281,7 +309,7 @@
       "banter": [
         {
           "who": "Mike Patton Archetype",
-          "text": "No fake poetry on 'EMPTY DRIVEWAY'âjust a real story everybody's lived through."
+          "text": "No fake poetry on 'EMPTY DRIVEWAY'\u00e2\u0080\u0094just a real story everybody's lived through."
         },
         {
           "who": "Keith Moon Archetype",
