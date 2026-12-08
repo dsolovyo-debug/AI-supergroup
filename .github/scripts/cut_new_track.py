@@ -5,7 +5,7 @@
   its own previous takes, and pushes into genuinely new musical directions each session.
 - Draws songwriting craft from real legends (proverbial roots clarity for Reggae,
   stark poetic minimalism for dark grunge, razor-sharp wit for avant-funk).
-- Renders real 75-second studio MP3s with singing via free HF ZeroGPU `victor/ace-step-jam`.
+- Renders real 60-second studio MP3s with singing via free HF ZeroGPU `victor/ace-step-jam`.
 """
 from __future__ import annotations
 
@@ -206,8 +206,17 @@ def pick_band(catalog: dict[str, Any], requested: str) -> dict[str, Any]:
         for b in BANDS:
             if req in (b["id"].lower(), b["short_id"].lower(), b["name"].lower()):
                 return b
-    idx = len(catalog.get("tracks", [])) % len(BANDS)
-    return BANDS[idx]
+    # Fair rotation: prioritize bands with 0 tracks, otherwise the band that has
+    # gone the longest since its most recent track (never repeating the last band).
+    tracks = catalog.get("tracks", [])
+    latest_by_band: dict[str, str] = {}
+    for t in tracks:
+        bid = t.get("bandId")
+        ts = t.get("createdAt") or ""
+        if bid and (bid not in latest_by_band or ts > latest_by_band[bid]):
+            latest_by_band[bid] = ts
+    ranked = sorted(BANDS, key=lambda b: (latest_by_band.get(b["id"], ""), b["id"]))
+    return ranked[0]
 
 
 def call_openrouter_free(prompt: str, system: str, api_key: str) -> str:
