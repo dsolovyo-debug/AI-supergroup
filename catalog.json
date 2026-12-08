@@ -1,6 +1,30 @@
 {
-  "updatedAt": "2026-12-07T07:25:17.884709+00:00",
+  "updatedAt": "2026-12-08T01:42:54.233335+00:00",
   "tracks": [
+    {
+      "id": "trk_20261208_0142_744",
+      "bandId": "band_zion_static",
+      "bandName": "ZION STATIC (REGGAE)",
+      "genre": "Roots & Dub Reggae",
+      "title": "MIDNIGHT WATCH",
+      "bpm": 84,
+      "key": "D Minor",
+      "sonicDirection": "militant steppers reggae riddim with hypnotic driving bassline and brass horn stabs",
+      "styleTags": "authentic Jamaican roots reggae, soulful warm male reggae lead vocals with organic harmony backing, crisp clean offbeat skank electric guitar, deep round warm sub-bass, classic one-drop kick and cross-stick rimshot, analog Kingston spring reverb, militant steppers reggae riddim with hypnotic driving bassline and brass horn stabs, militant steppers reggae, hypnotic driving bassline, brass horn stabs, conscious roots dub, one drop groove",
+      "lyrics": "[Intro]\nBass line rolling heavy, horns rise sharp and sweet\nDrum and bass lock tight, the riddim full complete\n\n[Verse 1]\nRain fall soft on the zinc roof top\nCity breath slow, the traffic stop\nWatchman sit 'pon the corner stone\nNight cool breeze blow through the zone\n\n[Chorus]\nMidnight watch, the city sleep\nJah love run deep, Jah promise keep\nNo fear in heart, no worry mind\nPeace find the soul who seek to find\n\n[Verse 2]\nTruck driver sip his herbal tea\nMother pray for pickney free\nPavement cold but the spirit warm\nShield us safe from every storm\n\n[Chorus]\nMidnight watch, the city sleep\nJah love run deep, Jah promise keep\nNo fear in heart, no worry mind\nPeace find the soul who seek to find\n\n[Bridge]\nRain wash clean the dusty street\nWash the worry off our feet\nDarker the night, brighter the star\nGuide us home from near and far\n\n[Chorus]\nMidnight watch, the city sleep\nJah love run deep, Jah promise keep\nNo fear in heart, no worry mind\nPeace find the soul who seek to find\n\n[Outro]\nSteppers rhythm carry on\nBass line heavy, rising dawn\nHorn section blow the morning clear\nZion Static standing here",
+      "banter": [
+        {
+          "who": "Bassist",
+          "text": "That one-drop kick drum tonight? Felt like a heartbeat under the pavement."
+        }
+      ],
+      "producerNote": "",
+      "audioUrl": "tracks/20261208_0142_zion_static_midnight_watch.mp3",
+      "createdAt": "2026-12-08T01:42:54.233335+00:00",
+      "seed": 84757556,
+      "durationSec": 60,
+      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
+    },
     {
       "id": "trk_20261207_0725_446",
       "bandId": "band_mudhollow",
