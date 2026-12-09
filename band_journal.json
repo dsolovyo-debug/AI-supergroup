@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T01:42:54.233335+00:00",
+  "updatedAt": "2026-12-09T10:45:37.214028+00:00",
   "bands": {
     "band_zion_static": [
       {
@@ -48,6 +48,19 @@
         "sonicDirection": "industrial-funk protest anthem with tight rhythmic chugs and chant-along chorus",
         "reflection": "Kept the pocket wide at 113 BPM so the croon-to-scream vocal shifts landed cleanly.",
         "nextGoal": "Lean into a syncopated jazz-metal jam with sudden tempo drops.",
+        "producerNote": ""
+      }
+    ],
+    "band_terrapin_drift": [
+      {
+        "session": 1,
+        "date": "2026-12-09T10:45:37.214028+00:00",
+        "title": "SUNDAY SIGNAL",
+        "bpm": 108,
+        "key": "G Major",
+        "sonicDirection": "funky 1977 Mutron envelope-filter disco-dead jam with dancing basslines and joyous sing-along chorus",
+        "reflection": "The band locked into a deep, smiling pocket where the envelope filter felt like a third vocalist. We discovered the chorus melody wants to breathe a little wider on the downbeat next time.",
+        "nextGoal": "Layer a B3 organ swell under the bridge next session to lift the key change into the final chorus.",
         "producerNote": ""
       }
     ]

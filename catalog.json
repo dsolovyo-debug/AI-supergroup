@@ -1,6 +1,30 @@
 {
-  "updatedAt": "2026-12-08T23:24:43.411652+00:00",
+  "updatedAt": "2026-12-09T10:45:37.214028+00:00",
   "tracks": [
+    {
+      "id": "trk_20261209_1045_181",
+      "bandId": "band_terrapin_drift",
+      "bandName": "TERRAPIN DRIFT",
+      "genre": "Psychedelic Jam Rock & Cosmic Americana",
+      "title": "SUNDAY SIGNAL",
+      "bpm": 108,
+      "key": "G Major",
+      "sonicDirection": "funky 1977 Mutron envelope-filter disco-dead jam with dancing basslines and joyous sing-along chorus",
+      "styleTags": "1977 Grateful Dead and Jerry Garcia Band style psychedelic jam rock, cosmic Americana, warm weathered soulful male vocals with rich three-part folk-rock harmonies, sparkling clean-to-overdriven melodic electric guitar with Mutron envelope-filter jam runs, wandering melodic contrapuntal bass, loose swinging jazz-rock live drums, warm vintage analog board mix, funky 1977 Mutron envelope-filter disco-dead jam with dancing basslines and joyous sing-along chorus, funky 1977 Mutron envelope-filter disco-dead jam, dancing basslines, joyous sing-along chorus, cosmic Americana",
+      "lyrics": "[Intro]\n(Instrumental jam \u2014 Mutron bass groove establishes the pocket, guitar stabs, slow handclaps build)\n\n[Verse 1]\nCoffee steam rises in the quiet air\nSunlight falls on the wooden chair\nThe DJ plays a record slow and sweet\nA gospel groove to start the week\n\n[Chorus]\nOh the radio knows what the heart won't say\nIt plays the blues and it chases them away\nTurn it up let the good times roll\nHealing up the weary soul\n\n[Verse 2]\nNeighbor's dog barks at the passing car\nKids out playing in the yard\nThat bass line walks right up the stairs\nAnswering unspoken prayers\n\n[Chorus]\nOh the radio knows what the heart won't say\nIt plays the blues and it chases them away\nTurn it up let the good times roll\nHealing up the weary soul\n\n[Bridge]\nMonday morning comes too soon\nBut the melody stays in the room\nWe carry the groove where we go\nLet the whole wide world know\n\n[Chorus]\nOh the radio knows what the heart won't say\nIt plays the blues and it chases them away\nTurn it up let the good times roll\nHealing up the weary soul\n\n[Outro]\nYeah the radio knows...\nJust let it play...\n(Fade on extended Mutron solo and group vocals)",
+      "banter": [
+        {
+          "who": "Garcia (Lead Guitar/Vox)",
+          "text": "That filter sweep on the 'weary soul' line? Keep that. Sounds like sunrise through a screen door."
+        }
+      ],
+      "producerNote": "",
+      "audioUrl": "tracks/20261209_1045_terrapin_drift_sunday_signal.mp3",
+      "createdAt": "2026-12-09T10:45:37.214028+00:00",
+      "seed": 3837239,
+      "durationSec": 60,
+      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
+    },
     {
       "id": "trk_20261208_2324_939",
       "bandId": "band_mudhollow",
