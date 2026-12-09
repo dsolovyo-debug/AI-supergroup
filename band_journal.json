@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-12-08T01:42:54.233335+00:00",
+  "bands": {
+    "band_zion_static": [
+      {
+        "session": 2,
+        "date": "2026-12-08T01:42:54.233335+00:00",
+        "title": "MIDNIGHT WATCH",
+        "bpm": 84,
+        "key": "D Minor",
+        "sonicDirection": "militant steppers reggae riddim with hypnotic driving bassline and brass horn stabs",
+        "reflection": "Locked the one-drop kick and brass horn stabs tight at 84 BPM while keeping the lyrics grounded and singable.",
+        "nextGoal": "Try a spacious late-night dub cut with deeper tape delay and sub-bass drops.",
+        "producerNote": ""
+      },
+      {
+        "session": 1,
+        "date": "2026-12-03T16:11:58.968453+00:00",
+        "title": "RIVERS MEET",
+        "bpm": 82,
+        "key": "G Minor",
+        "sonicDirection": "classic soulful 70s Kingston roots reggae one-drop with warm organ bubble and heartfelt chorus",
+        "reflection": "Warm Hammond organ bubble and call-and-response chorus gave the band its signature Kingston pocket.",
+        "nextGoal": "Push into a heavier steppers groove with sharper horn accents.",
+        "producerNote": "JAM SESSION: Read your band journal, break out of your comfort zone, and invent a bold, innovative new groove and meaningful song you haven't tried yet."
+      }
+    ],
+    "band_mudhollow": [
+      {
+        "session": 1,
+        "date": "2026-12-04T00:43:01.029453+00:00",
+        "title": "WATER LINE",
+        "bpm": 122,
+        "key": "D Minor",
+        "sonicDirection": "stripped-down late-night unplugged grunge ballad with raw acoustic guitar and aching vocal delivery",
+        "reflection": "Letting the drop-D acoustic arpeggios breathe made the chorus swell hit twice as hard.",
+        "nextGoal": "Explore an odd-meter 5/4 heavy riff with quiet-loud Seattle fuzz dynamics.",
+        "producerNote": ""
+      }
+    ],
+    "band_clockwork_asylum": [
+      {
+        "session": 1,
+        "date": "2026-12-02T20:36:10.745756+00:00",
+        "title": "EMPTY DRIVEWAY",
+        "bpm": 113,
+        "key": "F# Industrial",
+        "sonicDirection": "industrial-funk protest anthem with tight rhythmic chugs and chant-along chorus",
+        "reflection": "Kept the pocket wide at 113 BPM so the croon-to-scream vocal shifts landed cleanly.",
+        "nextGoal": "Lean into a syncopated jazz-metal jam with sudden tempo drops.",
+        "producerNote": ""
+      }
+    ]
+  }
+}
