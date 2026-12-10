@@ -1,6 +1,30 @@
 {
-  "updatedAt": "2026-12-09T10:45:37.214028+00:00",
+  "updatedAt": "2026-12-10T02:46:15.221765+00:00",
   "tracks": [
+    {
+      "id": "trk_20261210_0246_533",
+      "bandId": "band_iron_marrow",
+      "bandName": "IRON MARROW",
+      "genre": "Dark Alternative Grunge / Sludge Funk-Metal",
+      "title": "DANCING ON THE DEBT",
+      "bpm": 81,
+      "key": "C# Minor",
+      "sonicDirection": "brooding stripped-down blues-metal ballad that erupts into a thunderous finale",
+      "styleTags": "90s Seattle grunge rock, heavy alternative metal, raw brooding male lead vocals with haunting stacked minor harmonies, drop D distorted guitar, gritty bass groove, cavernous live rock drums, warm analog tape, brooding stripped-down blues-metal ballad that erupts into a thunderous finale, Blues-Metal Ballad, Sludge Groove, Dynamic Build, Gritty Vocals, Heavy Outro",
+      "lyrics": "[Intro]\nClean guitar arpeggios, slow drag. Kick drum heartbeat. Bass enters thick and syrupy.\n\n[Verse 1]\nLandlord hammered on the door today\nWater's brown but the rent got paid\nBoots got holes where the pavement bit\nStill got rhythm in my worn feet\n\n[Chorus]\nDancing on the late rent notice\nSpinning where the floorboards creak and groan\nNo sorrow owns this heart right now\nZero regrets in the blood I own\n\n[Verse 2]\nWhiskey breakfast on a chipped plate\nSunlight cuts through the cigarette haze\nOld lady next door plays the blues\nI harmonize just to pass the days\n\n[Chorus]\nDancing on the late rent notice\nSpinning where the floorboards creak and groan\nNo sorrow owns this heart right now\nZero regrets in the blood I own\n\n[Bridge]\nLet the repo man take the TV\nLet the bank come for the deed\nI got a groove that money can't buy\nAnd it's the only thing I need\n\n[Guitar Solo]\nSlow burn bend into feedback storm. Drums crash cymbals like breaking waves. Bass locks unison with kick.\n\n[Chorus]\nDancing on the late rent notice\nSpinning where the floorboards creak and groan\nNo sorrow owns this heart right now\nZero regrets in the blood I own\n\n[Outro]\nStill dancing\nStill breathing\nZero regrets\nFeedback fades to silence",
+      "banter": [
+        {
+          "who": "Bassist",
+          "text": "That bridge riff? Sounds like a freight train hitting a trampoline."
+        }
+      ],
+      "producerNote": "",
+      "audioUrl": "tracks/20261210_0246_iron_marrow_dancing_on_the_debt.mp3",
+      "createdAt": "2026-12-10T02:46:15.221765+00:00",
+      "seed": 12540906,
+      "durationSec": 60,
+      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
+    },
     {
       "id": "trk_20261209_1045_181",
       "bandId": "band_terrapin_drift",
