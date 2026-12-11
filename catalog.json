@@ -1,6 +1,30 @@
 {
-  "updatedAt": "2026-12-10T02:46:15.221765+00:00",
+  "updatedAt": "2026-12-11T05:41:21.138257+00:00",
   "tracks": [
+    {
+      "id": "trk_20261211_0541_790",
+      "bandId": "band_clockwork_asylum",
+      "bandName": "CLOCKWORK ASYLUM",
+      "genre": "Avant-Garde Funk-Metal & Experimental Rock",
+      "title": "BORROWED COAT",
+      "bpm": 127,
+      "key": "E Phrygian",
+      "sonicDirection": "frantic high-energy funk-punk riot with staccato guitar and manic vocal switches",
+      "styleTags": "experimental funk metal, avant-garde alternative rock, expressive theatrical male vocals shifting from smooth croon to gritty bark, syncopated electric guitar riffs, punchy slap bass, explosive live drums, frantic high-energy funk-punk riot with staccato guitar and manic vocal switches, frantic funk-punk, staccato guitar riffs, manic vocal shifts, Phrygian tension, high-energy riot",
+      "lyrics": "[Intro]\n(Staccato guitar stabs, slap bass locks in, drum fill explodes)\n[Verse 1]\nWoke up in a coat that doesn't fit\nShoulders broad, the sleeves swallow my hands\nTrain shakes the sleep right out my skull\nNo ticket stub, no map, no plan\n[Chorus]\nThis isn't my stop, this isn't my life\nJust a borrowed coat on a midnight ride\nWheels scream the name of a town I don't know\nI'll jump when the speed drops low\n[Verse 2]\nConductor grins through a gold tooth gap\nPunches air instead of checking my pass\nLandscape blurs to a grey smear streak\nMy wallet's gone, just a receipt for trash\n[Chorus]\nThis isn't my stop, this isn't my life\nJust a borrowed coat on a midnight ride\nWheels scream the name of a town I don't know\nI'll jump when the speed drops low\n[Bridge]\nPocket lint and a breath mint wrapper\nThat's the inventory of a ghost\nIf the coat fits, wear it till the seams pop\nIf the train stops, run like hell\n[Chorus]\nThis isn't my stop, this isn't my life\nJust a borrowed coat on a midnight ride\nWheels scream the name of a town I don't know\nI'll jump when the speed drops low\n[Outro]\nNext station... nowhere\nAdjust the collar\nKeep riding",
+      "banter": [
+        {
+          "who": "Gearhead",
+          "text": "That staccato chop on the low E string? That's the sound of a turnstile snapping shut."
+        }
+      ],
+      "producerNote": "",
+      "audioUrl": "tracks/20261211_0541_clockwork_asylum_borrowed_coat.mp3",
+      "createdAt": "2026-12-11T05:41:21.138257+00:00",
+      "seed": 19558901,
+      "durationSec": 60,
+      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
+    },
     {
       "id": "trk_20261210_0246_533",
       "bandId": "band_iron_marrow",

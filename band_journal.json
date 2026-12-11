@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T02:46:15.221765+00:00",
+  "updatedAt": "2026-12-11T05:41:21.138257+00:00",
   "bands": {
     "band_zion_static": [
       {
@@ -39,6 +39,17 @@
       }
     ],
     "band_clockwork_asylum": [
+      {
+        "session": 2,
+        "date": "2026-12-11T05:41:21.138257+00:00",
+        "title": "BORROWED COAT",
+        "bpm": 127,
+        "key": "E Phrygian",
+        "sonicDirection": "frantic high-energy funk-punk riot with staccato guitar and manic vocal switches",
+        "reflection": "The band locked into a ferocious pocket where the Phrygian tension fuels the funk rather than fighting it. The manic vocal shifts finally felt like a character study instead of a gimmick.",
+        "nextGoal": "Explore a half-time breakdown in the next bridge section utilizing bass clarinet and detuned slap bass.",
+        "producerNote": ""
+      },
       {
         "session": 1,
         "date": "2026-12-02T20:36:10.745756+00:00",
