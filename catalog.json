@@ -1,6 +1,30 @@
 {
-  "updatedAt": "2026-12-11T05:41:21.138257+00:00",
+  "updatedAt": "2026-12-12T05:40:25.031112+00:00",
   "tracks": [
+    {
+      "id": "trk_20261212_0540_648",
+      "bandId": "band_zion_static",
+      "bandName": "ZION STATIC (REGGAE)",
+      "genre": "Roots & Dub Reggae",
+      "title": "HIDDEN CARDS",
+      "bpm": 82,
+      "key": "A Minor",
+      "sonicDirection": "uplifting acoustic-roots campfire reggae with gentle percussion and sing-along harmonies",
+      "styleTags": "authentic Jamaican roots reggae, soulful warm male reggae lead vocals with organic harmony backing, crisp clean offbeat skank electric guitar, deep round warm sub-bass, classic one-drop kick and cross-stick rimshot, analog Kingston spring reverb, uplifting acoustic-roots campfire reggae with gentle percussion and sing-along harmonies, acoustic roots reggae, campfire vibe, gentle percussion, sing-along harmonies, warm bass, nylon guitar",
+      "lyrics": "[Intro]\n(Soft guitar strum, light shaker)\nOne by one we gather round\n\n[Verse 1]\nDiner light is hanging low\nCoffee steam begins to glow\nFive of us at table three\nPlaying cards so carelessly\n\n[Chorus]\nWe all hold a hidden hand\nBluffing 'bout the promised land\nSmiles don't match the eyes inside\nPride is just a place to hide\n\n[Verse 2]\nOld man Jack bets his gold chain\nSays he won't feel no more pain\nMiss Rose throws her chips in slow\nActing like she'll never go\n\n[Chorus]\nWe all hold a hidden hand\nBluffing 'bout the promised land\nSmiles don't match the eyes inside\nPride is just a place to hide\n\n[Bridge]\nTruth don't need a poker face\nLove don't need a hiding place\nLay the burden on the wood\nOnly good is understood\n\n[Chorus]\nWe all hold a hidden hand\nBluffing 'bout the promised land\nSmiles don't match the eyes inside\nPride is just a place to hide\n\n[Outro]\nShow your hand and breathe it out\nShow your hand, no fear, no doubt\nJust the cards, just the cards\n(Last chord rings out slow)",
+      "banter": [
+        {
+          "who": "Guitarist",
+          "text": "That bridge chord change felt like the sun breaking through the kitchen window."
+        }
+      ],
+      "producerNote": "",
+      "audioUrl": "tracks/20261212_0540_zion_static_hidden_cards.mp3",
+      "createdAt": "2026-12-12T05:40:25.031112+00:00",
+      "seed": 90752558,
+      "durationSec": 60,
+      "engine": "Free OpenRouter + HF ZeroGPU ACE-Step v1.5"
+    },
     {
       "id": "trk_20261211_0541_790",
       "bandId": "band_clockwork_asylum",

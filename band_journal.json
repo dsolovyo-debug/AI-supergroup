@@ -1,7 +1,18 @@
 {
-  "updatedAt": "2026-12-11T05:41:21.138257+00:00",
+  "updatedAt": "2026-12-12T05:40:25.031112+00:00",
   "bands": {
     "band_zion_static": [
+      {
+        "session": 3,
+        "date": "2026-12-12T05:40:25.031112+00:00",
+        "title": "HIDDEN CARDS",
+        "bpm": 82,
+        "key": "A Minor",
+        "sonicDirection": "uplifting acoustic-roots campfire reggae with gentle percussion and sing-along harmonies",
+        "reflection": "The band locked into a beautiful, unhurried pocket where the nylon guitar and shaker breathed as one, letting the vocal harmonies carry the emotional weight without clutter. We found that stripping back the arrangement to just acoustic essentials made the storytelling hit harder than any full-band take.",
+        "nextGoal": "Try a version with a subtle nyabinghi hand-drum pulse underneath the final chorus to lift the communal chant feel.",
+        "producerNote": ""
+      },
       {
         "session": 2,
         "date": "2026-12-08T01:42:54.233335+00:00",
